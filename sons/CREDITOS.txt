@@ -1,0 +1,23 @@
+Manager Brasil - créditos dos sons
+
+Gravação de estádio (torcida reclamando em falta_dura.mp3; murmúrio de fundo em estadio_camada.mp3):
+  "WWS FootballAustriavs.Sweden" - Work With Sounds / Torsten Nilsson
+  Ernst Happel Stadium, Viena. Wikimedia Commons, licença CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:WWS_FootballAustriavs.Sweden.ogg
+  Modificações: trechos cortados, mixados, nivelados e emendados.
+
+Apito do árbitro (apito_curto.mp3, apito_longo.mp3 e o apito dentro de falta_dura.mp3):
+  "referee-whistle-blow-gymnasium" (freesound 218318) - SpliceSound
+  Wikimedia Commons, licença CC0 (domínio público)
+  https://commons.wikimedia.org/wiki/File:218318_splicesound_referee-whistle-blow-gymnasium.wav
+
+Fogos de artifício (fogos.mp3) e aplausos (aplausos.mp3):
+  "Fireworks close" (29630) - freesound_community, Pixabay (Pixabay Content License)
+  "Large crowd applause 2" (387254) - u_xg7ssi08yr, Pixabay (Pixabay Content License)
+  Modificações: trechos de 16 s e de 6,5 s, com entrada e saída suaves, nivelados.
+
+Toques na bola (bola_chute.wav e bola_passe.wav):
+  "Soccer ball kick" (37625) e "Soccer kick" (6235) - freesound_community, Pixabay (Pixabay Content License)
+  Modificações: cortados no instante do contato e nivelados.
+
+Demais sons de torcida: Pixabay (Pixabay Content License), originais em sons_originais/ no projeto.

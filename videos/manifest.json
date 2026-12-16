@@ -1,0 +1,79 @@
+{
+ "versao": 2,
+ "clubes": {},
+ "perfis": {
+  "tecnico-2": {
+   "nome": "Técnico 2",
+   "geral": {
+    "entrada": {
+     "video": "_tecnicos/tecnico-2/entrada.mp4",
+     "poster": "_tecnicos/tecnico-2/entrada.webp",
+     "duracao": 7.54,
+     "recorte": 1
+    },
+    "tecnico": {
+     "video": "_tecnicos/tecnico-2/tecnico.mp4",
+     "poster": "_tecnicos/tecnico-2/tecnico.webp",
+     "duracao": 6.42,
+     "recorte": 1
+    },
+    "confronto": {
+     "video": "_tecnicos/tecnico-2/orienta.mp4",
+     "poster": "_tecnicos/tecnico-2/orienta.webp",
+     "duracao": 2.25,
+     "recorte": 1
+    },
+    "gol_favor": {
+     "video": "_tecnicos/tecnico-2/gol_favor.mp4",
+     "poster": "_tecnicos/tecnico-2/gol_favor.webp",
+     "duracao": 4.04,
+     "recorte": 1
+    }
+   },
+   "clubes": {},
+   "momentos": {
+    "bronca": {
+     "video": "_tecnicos/tecnico-2/tecnico.mp4",
+     "poster": "_tecnicos/tecnico-2/tecnico_bronca.webp",
+     "duracao": 6.42,
+     "recorte": 1,
+     "t": [
+      0.5,
+      2.0
+     ]
+    },
+    "ordem": {
+     "video": "_tecnicos/tecnico-2/tecnico.mp4",
+     "poster": "_tecnicos/tecnico-2/tecnico_ordem.webp",
+     "duracao": 6.42,
+     "recorte": 1,
+     "t": [
+      5.2,
+      6.3
+     ]
+    },
+    "tenso": {
+     "video": "_tecnicos/tecnico-2/tecnico.mp4",
+     "poster": "_tecnicos/tecnico-2/tecnico_tenso.webp",
+     "duracao": 6.42,
+     "recorte": 1,
+     "t": [
+      2.0,
+      4.0
+     ]
+    },
+    "feliz": {
+     "video": "_tecnicos/tecnico-2/gol_favor.mp4",
+     "poster": "_tecnicos/tecnico-2/gol_favor_feliz.webp",
+     "duracao": 4.04,
+     "recorte": 1,
+     "t": [
+      0,
+      1.4
+     ]
+    }
+   },
+   "momentosClube": {}
+  }
+ }
+}
