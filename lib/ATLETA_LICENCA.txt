@@ -1,0 +1,3 @@
+Modelos dos jogadores em 3D (atleta.json, atleta2.json, atleta2l.json, tom*.jpg, cab_*.png, couro.png, dobras.jpg, sobr.png)
+Feitos a partir do MakeHuman e do pacote "MakeHuman system assets", liberados em CC0 (dominio publico): https://www.makehumancommunity.org
+Movimentos: CMU Graphics Lab Motion Capture Database, de uso livre: http://mocap.cs.cmu.edu
