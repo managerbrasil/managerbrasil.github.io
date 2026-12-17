@@ -5,6 +5,9 @@ on:
     - cron: "40 10 * * *"   # 7h40 em Brasilia
     - cron: "40 21 * * *"   # 18h40 em Brasilia
   workflow_dispatch:
+  push:                   # tambem roda quando o proprio robo muda
+    branches: [main]
+    paths: ["robo/**", ".github/workflows/noticias.yml"]
 permissions:
   contents: write
 jobs:
