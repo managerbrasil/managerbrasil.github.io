@@ -2,3 +2,13 @@
 
 /* clipes do pacote (720x732 antigos, 720x1280 novos): inteiros, sem esticar nem cortar o rosto */
 .vp-quadro video.vp-inteiro,.vp-foto.vp-inteiro{object-fit:contain;object-position:50% 50%}
+/* transmissao: reacao e lance_a_lance ocupam a area principal do jogo, sem video ao lado */
+#vp-painel{display:none!important}
+.campo2d-wrap{position:relative}
+#vp-arena{inset:0;height:100%;z-index:6;border-radius:inherit;pointer-events:none}
+#vp-arena.mostra{pointer-events:none}
+body.tv-cheia #vp-arena{position:fixed;inset:0;z-index:49;border-radius:0}
+.vp-fechar{position:absolute;right:12px;top:54px;z-index:7;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(8,12,19,.72);color:#fff;font:700 22px/1 var(--num);cursor:pointer;pointer-events:auto}
+.vp-fechar:hover{background:rgba(8,12,19,.92)}
+.vp-faixa{height:clamp(220px,42vh,420px)}
+@media (max-width:760px){#vp-arena .vp-tarja b{font-size:22px}#vp-arena .vp-tarja small{font-size:13px}#vp-arena .vp-placar{left:10px;top:10px;font-size:13px}.vp-fechar{top:48px;width:34px;height:34px}}
