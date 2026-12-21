@@ -25,3 +25,9 @@ body.tv-cheia #vp-arena{position:fixed;inset:0;z-index:49;border-radius:0}
 @media (max-width:760px) and (orientation:portrait){
  body.em-tv:not(.tv-cheia) .campo2d-wrap .campo2d{height:64svh}
 }
+
+/* tela cheia no celular em pe (21/12): vertical, sem girar, preenchendo a tela */
+@media (max-width:760px) and (orientation:portrait){
+ body.tv-cheia #campo2d{inset:0;left:0;top:0;width:100%;height:100dvh;transform:none}
+ body.tv-cheia .lance2d-bt{z-index:9}
+}
