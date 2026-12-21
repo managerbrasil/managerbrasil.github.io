@@ -31,3 +31,13 @@ body.tv-cheia #vp-arena{position:fixed;inset:0;z-index:49;border-radius:0}
  body.tv-cheia #campo2d{inset:0;left:0;top:0;width:100%;height:100dvh;transform:none}
  body.tv-cheia .lance2d-bt{z-index:9}
 }
+
+/* tela cheia em retrato: botoes em duas fileiras, sem sobreposicao */
+@media (max-width:760px) and (orientation:portrait){
+ body.tv-cheia .lance2d-bt{max-width:46vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;padding:0 12px}
+ body.tv-cheia .lance2d-bt.v3d-bt{left:10px;right:auto;bottom:66px;transform:none}
+ body.tv-cheia .lance2d-bt.v3d-cam{left:50%;right:auto;bottom:66px;transform:translateX(-50%)}
+ body.tv-cheia .lance2d-bt.v3d-dist{left:auto;right:10px;bottom:66px;transform:none}
+ body.tv-cheia .lance2d-bt.v3d-pausa{left:10px;right:auto;bottom:14px;transform:none}
+ body.tv-cheia .lance2d-bt.v3d-cheia{left:auto;right:10px;bottom:14px;transform:none}
+}
