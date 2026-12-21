@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manager Brasil — Motor de Simulação (teste)</title>
+<style>
+  body { margin:0; font-family: system-ui, sans-serif; background:#0b3d1e; color:#fff; }
+  header { padding:10px 14px; background:#06280f; }
+  header h1 { font-size:17px; margin:0 0 2px; }
+  header p { margin:0; font-size:12.5px; opacity:.85; }
+  #placar { display:flex; justify-content:space-between; align-items:center;
+    background:#111; padding:8px 12px; font-weight:700; font-size:15px; }
+  #placar .relogio { color:#ffd23f; font-variant-numeric:tabular-nums; }
+  #palco { position:relative; max-width:520px; margin:0 auto; }
+  canvas { display:block; width:100%; background:#177a3a; }
+  #replay { position:absolute; top:52px; left:10px; background:#c8102e; color:#fff;
+    font-weight:800; font-size:12px; padding:3px 8px; border-radius:4px; display:none; }
+  #scorebug { position:absolute; top:10px; left:10px; display:flex; align-items:stretch;
+    font-weight:800; font-size:13px; border-radius:5px; overflow:hidden;
+    box-shadow:0 2px 8px rgba(0,0,0,.45); font-variant-numeric:tabular-nums; }
+  #scorebug .aovivo { background:#c8102e; color:#fff; padding:5px 7px; font-size:10.5px;
+    display:flex; align-items:center; }
+  #scorebug .time { background:rgba(10,10,14,.88); color:#fff; padding:5px 8px; }
+  #scorebug .time small { display:block; font-size:8.5px; font-weight:600; opacity:.75;
+    letter-spacing:.4px; }
+  #scorebug .gols { background:#fff; color:#111; padding:5px 8px; display:flex; align-items:center; }
+  #scorebug .clock { background:rgba(10,10,14,.88); color:#ffd23f; padding:5px 8px;
+    display:flex; align-items:center; }
+  #cameraChip { position:absolute; top:52px; right:10px; background:rgba(0,0,0,.62);
+    color:#fff; font-size:10.5px; font-weight:700; letter-spacing:.6px;
+    padding:3px 8px; border-radius:4px; }
+  #legenda { border-left:4px solid #c8102e; }
+  #legenda { position:absolute; left:0; right:0; bottom:0; background:rgba(0,0,0,.72);
+    padding:7px 12px; font-size:14px; min-height:20px; }
+  .controles { max-width:520px; margin:0 auto; padding:10px 12px; display:grid; gap:8px; }
+  .linha { display:flex; gap:8px; flex-wrap:wrap; align-items:center; font-size:13.5px; }
+  button { background:#ffd23f; border:0; border-radius:6px; padding:9px 14px;
+    font-weight:700; font-size:14px; cursor:pointer; }
+  button.sec { background:#1d5c33; color:#fff; }
+  input[type=text] { padding:8px; border-radius:6px; border:1px solid #2c7a47; flex:1; min-width:120px; }
+  select { padding:8px; border-radius:6px; }
+  #eventos { max-width:520px; margin:0 auto; padding:0 12px 16px; font-size:13.5px; }
+  #eventos div { padding:4px 0; border-bottom:1px solid rgba(255,255,255,.14); }
+  #eventos .gol { font-weight:800; color:#ffd23f; }
+  table { width:100%; border-collapse:collapse; font-size:13px; margin:8px 0 14px; }
+  td, th { padding:4px 6px; border-bottom:1px solid rgba(255,255,255,.16); text-align:left; }
+  td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; }
+  details { max-width:520px; margin:0 auto; padding:0 12px 20px; font-size:12.5px; }
+  a { color:#ffd23f; }
+</style>
+</head>
+<body>
+<header>
+  <h1>⚽ Motor de Simulação — partida completa</h1>
+  <p>O motor decide o que acontece; a tela só mostra o que foi simulado.
+     Mesma semente = mesma partida. <a href="./">Voltar ao jogo</a></p>
+</header>
+
+<div id="placar">
+  <span id="nomeMandante">São Paulo Futebol Clube</span>
+  <span><span id="gols">0 x 0</span> · <span class="relogio" id="relogio">00:00</span></span>
+  <span id="nomeVisitante">Visitante</span>
+</div>
+
+<div id="palco">
+  <canvas id="campo" width="520" height="760"></canvas>
+  <div id="scorebug"><span class="aovivo">● AO VIVO</span>
+    <span class="time">SPFC<small>São Paulo Futebol Clube</small></span>
+    <span class="gols" id="bugGols">0 x 0</span>
+    <span class="time">VIS<small>Visitante</small></span>
+    <span class="clock" id="bugRelogio">00:00</span></div>
+  <div id="replay">● REPLAY</div>
+  <div id="cameraChip">CÂMERA AMPLA</div>
+  <div id="legenda">Aperte “Simular e assistir”.</div>
+</div>
+
+<div class="controles">
+  <div class="linha">
+    <button id="btnSimular">▶ Simular e assistir</button>
+    <button id="btnPausa" class="sec" disabled>Pausar</button>
+    <label>Velocidade
+      <select id="velocidade">
+        <option value="1">1x (tempo real)</option>
+        <option value="10">10x</option>
+        <option value="30" selected>30x</option>
+        <option value="60">60x</option>
+        <option value="240">240x</option>
+      </select>
+    </label>
+  </div>
+  <div class="linha">
+    <label for="semente">Semente</label>
+    <input type="text" id="semente" value="classico-1">
+    <button id="btnNovaSemente" class="sec">Nova semente</button>
+  </div>
+  <div class="linha">
+    <label>Força São Paulo <input type="range" id="forcaMandante" min="55" max="92" value="76">
+      <b id="forcaMandanteValor">76</b></label>
+    <label>Força Visitante <input type="range" id="forcaVisitante" min="55" max="92" value="70">
+      <b id="forcaVisitanteValor">70</b></label>
+  </div>
+  <div class="linha">
+    <label><input type="checkbox" id="semAtributos"> Simular sem atributos (usar padrões da posição)</label>
+  </div>
+  <div class="linha" id="resumo"></div>
+</div>
+
+<div id="eventos"></div>
+<div id="fim" style="max-width:520px;margin:0 auto;padding:0 12px;"></div>
+<details id="padroesBox" style="display:none">
+  <summary>Padrões assumidos pelo motor</summary>
+  <ul id="padroes"></ul>
+</details>
+
+<script src="js/motor-simulacao.js"></script>
+<script>
+(function () {
+  "use strict";
+  var POSICOES = ["GOL","LD","ZAG","ZAG","LE","VOL","MC","MEI","PD","ATA","PE"];
+  var NOMES = {
+    mandante: ["Rafael","Igor Vinícius","Arboleda","Alan Franco","Welington","Pablo Maia",
+      "Alisson","Lucas Moura","Ferreirinha","Calleri","Wellington Rato"],
+    visitante: ["Goleiro V.","Lateral V.","Zagueiro V. 1","Zagueiro V. 2","Lateral E. V.",
+      "Volante V.","Meia V.","Armador V.","Ponta D. V.","Centroavante V.","Ponta E. V."]
+  };
+  // Variação fixa por posição (ponta rápido, centroavante finalizador etc.)
+  var PERFIL = {
+    GOL:{reflexos:8,posicionamento:6,velocidade:-25}, LD:{velocidade:8,marcacao:2},
+    ZAG:{marcacao:9,velocidade:-6}, LE:{velocidade:8,marcacao:2},
+    VOL:{marcacao:7,passe:4}, MC:{passe:7,controle:5}, MEI:{passe:10,controle:9,decisao:7},
+    PD:{velocidade:15,controle:6,finalizacao:-4}, ATA:{finalizacao:13,velocidade:4},
+    PE:{velocidade:14,controle:6,finalizacao:-3}
+  };
+
+  function montarTime(nome, nomes, forca, semAtributos) {
+    function jogador(i, pos, nomeJogador) {
+      var j = { nome: nomeJogador, posicao: pos, numero: i + 1 };
+      if (!semAtributos) {
+        j.atributos = {};
+        ["velocidade","passe","controle","finalizacao","marcacao","resistencia","decisao",
+         "reflexos","posicionamento"].forEach(function (a) {
+          var ajuste = (PERFIL[pos] && PERFIL[pos][a]) || 0;
+          j.atributos[a] = Math.max(30, Math.min(97, forca + ajuste + ((i * 3) % 5) - 2));
+        });
+      }
+      return j;
+    }
+    return {
+      nome: nome,
+      tatica: { formacao: "4-3-3", mentalidade: 0, pressao: 55, ritmo: 55,
+        largura: 55, linhaDefensiva: 50, jogoDireto: 45 },
+      titulares: POSICOES.map(function (pos, i) { return jogador(i, pos, nomes[i]); }),
+      banco: ["GOL","ZAG","MC","MEI","ATA"].map(function (pos, i) {
+        return jogador(11 + i, pos, nome.split(" ")[0] + " reserva " + (i + 1));
+      })
+    };
+  }
+
+  var resultado = null, quadro = 0, tocando = false, ultimoTs = null, eventoMostrado = 0;
+  var canvas = document.getElementById("campo"), ctx = canvas.getContext("2d");
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ===== Apresentação estilo transmissão (referências: vídeo São Paulo
+     Futebol Clube + Score! Match) =====
+     O diretor de câmera lê SÓ o registro do motor (frames + eventos):
+     ampla atrás do lance -> close/acompanhamento na condução e no drible ->
+     atrás do gol na finalização e no replay, com o goleiro em quadro.
+     Nada aqui decide o jogo nem copia lance do vídeo de referência. */
+  var camera = { centro: 0, lateral: 32, janela: 62, modo: "ampla" };
+  var cortes = []; // janelas de corte pré-computadas dos eventos
+
+  function segundosDoEvento(ev) {
+    return (ev.tempo === 1 ? 0 : 45 * 60 + resultado.acrescimos[0] * 60 + 30)
+      + (parseInt(ev.relogio.slice(0, 2), 10) - (ev.tempo === 1 ? 0 : 45)) * 60
+      + parseInt(ev.relogio.slice(3, 5), 10);
+  }
+  function prepararCortes() {
+    cortes = [];
+    resultado.eventos.forEach(function (ev) {
+      var t = segundosDoEvento(ev);
+      if (["gol","gol_anulado","defesa","trave","penalti","bloqueio","chute_fora"].indexOf(ev.tipo) >= 0)
+        cortes.push({ de: t - 4, ate: t + 26, modo: "gol", prioridade: 3, time: ev.time });
+      else if (["drible","cruzamento","rebote"].indexOf(ev.tipo) >= 0)
+        cortes.push({ de: t - 5, ate: t + 4, modo: "close", prioridade: 2, time: ev.time });
+      else if (["falta","amarelo","vermelho","substituicao","var"].indexOf(ev.tipo) >= 0)
+        cortes.push({ de: t - 2, ate: t + 8, modo: "close", prioridade: 1, time: ev.time });
+    });
+  }
+  function modoDoQuadro(frame, segundo) {
+    var melhor = null;
+    cortes.forEach(function (c) {
+      if (segundo >= c.de && segundo <= c.ate &&
+          (!melhor || c.prioridade > melhor.prioridade)) melhor = c;
+    });
+    if (melhor) return melhor.modo;
+    if (frame.replay) return "gol";
+    // Condução no terço final vira close de acompanhamento (como no vídeo).
+    var dir = frame.tempo === 1 ? 1 : -1;
+    var progressoBola = dir * (frame.bola.x - 50) + 50;
+    if (frame.bolaRolando && progressoBola > 84) return "gol";
+    if (frame.bolaRolando && progressoBola > 68) return "close";
+    return "ampla";
+  }
+
+  function interpolar(a, b, f) {
+    if (!b || f <= 0) return a;
+    function misturaJogadores(ta, tb) {
+      return ta.map(function (j, i) {
+        var o = tb.filter(function (k) { return k.numero === j.numero; })[0] || j;
+        return { nome: j.nome, numero: j.numero, posicao: j.posicao,
+          x: j.x + (o.x - j.x) * f, y: j.y + (o.y - j.y) * f, comBola: j.comBola };
+      });
+    }
+    return { tempo: a.tempo, posse: a.posse, bolaRolando: a.bolaRolando, replay: a.replay,
+      bola: { x: a.bola.x + (b.bola.x - a.bola.x) * f,
+              y: a.bola.y + (b.bola.y - a.bola.y) * f },
+      jogadores: [misturaJogadores(a.jogadores[0], b.jogadores[0]),
+                  misturaJogadores(a.jogadores[1], b.jogadores[1])] };
+  }
+
+  function desenhar(frame, segundo) {
+    var W = canvas.width, H = canvas.height;
+    var dir = frame.tempo === 1 ? 1 : -1; // mandante ataca p/ cima; inverte no 2º tempo
+    function u(x) { return dir * (x - 50); }        // -50..50, ataque p/ cima
+    var modo = resultado ? modoDoQuadro(frame, segundo || 0) : "ampla";
+    camera.modo = modo;
+    var janelaAlvo = modo === "ampla" ? 62 : modo === "close" ? 34 : 42;
+    var centroAlvo = u(frame.bola.x);
+    if (modo === "gol") centroAlvo = Math.max(centroAlvo, 34); // ancora no gol atacado
+    camera.janela += (janelaAlvo - camera.janela) * 0.06;
+    camera.centro += (centroAlvo - camera.centro) * 0.08;
+    camera.lateral += (frame.bola.y - camera.lateral) * 0.05;
+    var janela = camera.janela;
+    var u0 = camera.centro - janela / 2;
+    var horizonte = modo === "ampla" ? H * 0.20 : H * 0.13;
+    // Projeção em perspectiva: fundo (ataque) menor, frente maior.
+    function proj(x, y) {
+      var prof = (u(x) - u0) / janela;              // 0 perto da câmera, 1 fundo
+      var escala = 0.45 + 0.85 * Math.pow(1 - prof, 1.35);
+      var py = horizonte + Math.pow(1 - prof, 1.5) * (H - horizonte);
+      var px = W / 2 + (y - camera.lateral) * (W / 46) * escala;
+      return { x: px, y: py, escala: escala, prof: prof };
+    }
+    // Arquibancada + torcida (pontos determinísticos) e placas.
+    var ceu = ctx.createLinearGradient(0, 0, 0, horizonte);
+    ceu.addColorStop(0, "#101820"); ceu.addColorStop(1, "#2a3644");
+    ctx.fillStyle = ceu; ctx.fillRect(0, 0, W, horizonte);
+    for (var i = 0; i < 700; i++) {
+      var rx = (i * 137.5) % W, ry = ((i * 89.3) % (horizonte * 0.82)) + 4;
+      ctx.fillStyle = ["#d8d8d8","#c8102e","#1a1a1a","#8fa3b8"][i % 4];
+      ctx.globalAlpha = 0.5 + (i % 5) * 0.1;
+      ctx.fillRect(rx, ry, 2.2, 2.2);
+    }
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = "#c8102e"; ctx.fillRect(0, horizonte - 16, W, 16);
+    ctx.fillStyle = "#fff"; ctx.font = "bold 10px system-ui"; ctx.textAlign = "center";
+    ctx.fillText("MANAGER BRASIL  •  SÃO PAULO FUTEBOL CLUBE  •  MANAGER BRASIL  •  SÃO PAULO FUTEBOL CLUBE",
+      W / 2, horizonte - 5);
+    // Gramado com faixas em perspectiva.
+    for (var f = 0; f < 10; f++) {
+      var xa = dir > 0 ? f * 10 : 100 - f * 10, xb = dir > 0 ? xa + 10 : xa - 10;
+      var p1 = proj(xa, -8), p2 = proj(xa, 72), p3 = proj(xb, 72), p4 = proj(xb, -8);
+      ctx.fillStyle = f % 2 ? "#177a3a" : "#1e9448";
+      ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y);
+      ctx.lineTo(p3.x, p3.y); ctx.lineTo(p4.x, p4.y); ctx.closePath(); ctx.fill();
+    }
+    function linha(xa, ya, xb, yb) {
+      var a = proj(xa, ya), b = proj(xb, yb);
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    }
+    ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.lineWidth = 2;
+    linha(2, 2, 2, 62); linha(98, 2, 98, 62); linha(2, 2, 98, 2); linha(2, 62, 98, 62);
+    linha(50, 2, 50, 62);
+    var centro = proj(50, 32);
+    ctx.beginPath(); ctx.ellipse(centro.x, centro.y, W * 0.20 * centro.escala,
+      H * 0.045 * centro.escala, 0, 0, Math.PI * 2); ctx.stroke();
+    [2, 98].forEach(function (gx) {
+      var d = gx < 50 ? 1 : -1;
+      linha(gx, 14, gx + d * 16, 14); linha(gx + d * 16, 14, gx + d * 16, 50);
+      linha(gx + d * 16, 50, gx, 50);
+      linha(gx, 24, gx + d * 6, 24); linha(gx + d * 6, 24, gx + d * 6, 40);
+      linha(gx + d * 6, 40, gx, 40);
+      // Gol com rede (atrás do gol a rede aparece em primeiro plano).
+      var e1 = proj(gx, 28.3), e2 = proj(gx, 35.7);
+      var alt = 26 * e1.escala;
+      ctx.strokeStyle = "#fff"; ctx.lineWidth = Math.max(2, 3.5 * e1.escala);
+      ctx.beginPath(); ctx.moveTo(e1.x, e1.y); ctx.lineTo(e1.x, e1.y - alt);
+      ctx.lineTo(e2.x, e2.y - alt); ctx.lineTo(e2.x, e2.y); ctx.stroke();
+      ctx.strokeStyle = "rgba(255,255,255,.45)"; ctx.lineWidth = 1;
+      for (var r = 1; r < 6; r++) {
+        var rx2 = e1.x + (e2.x - e1.x) * r / 6;
+        ctx.beginPath(); ctx.moveTo(rx2, e1.y); ctx.lineTo(rx2, e1.y - alt); ctx.stroke();
+      }
+      ctx.beginPath(); ctx.moveTo(e1.x, e1.y - alt / 2);
+      ctx.lineTo(e2.x, e2.y - alt / 2); ctx.stroke();
+      ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.lineWidth = 2;
+    });
+    // Jogadores: corpo com kit (SPFC branco c/ faixa; visitante azul; goleiro verde).
+    var todos = [];
+    frame.jogadores.forEach(function (time, ti) {
+      time.forEach(function (j) { todos.push({ j: j, ti: ti, p: proj(j.x, j.y) }); });
+    });
+    todos.sort(function (a, b) { return b.p.prof - a.p.prof; }); // fundo primeiro
+    todos.forEach(function (item) {
+      var j = item.j, p = item.p;
+      if (p.y < horizonte - 30 || p.y > H + 40 || p.x < -40 || p.x > W + 40) return;
+      var alt = (modo === "close" ? 52 : 42) * p.escala;
+      var larg = alt * 0.34;
+      var goleiro = j.posicao === "GOL";
+      var voando = goleiro && frame.replay; // goleiro voando no replay
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      if (voando) { ctx.rotate(frame.bola.y < 32 ? -0.9 : 0.9); ctx.translate(0, -alt * 0.25); }
+      ctx.fillStyle = "rgba(0,0,0,.35)";
+      ctx.beginPath(); ctx.ellipse(0, 2, larg * 0.85, larg * 0.30, 0, 0, Math.PI * 2); ctx.fill();
+      // pernas
+      ctx.strokeStyle = goleiro ? "#111" : item.ti === 0 ? "#f2f2f2" : "#f2f2f2";
+      ctx.lineWidth = Math.max(2, larg * 0.30); ctx.lineCap = "round";
+      var passo = j.comBola ? larg * 0.35 : larg * 0.18;
+      ctx.beginPath(); ctx.moveTo(0, -alt * 0.42); ctx.lineTo(-passo, 0);
+      ctx.moveTo(0, -alt * 0.42); ctx.lineTo(passo, -alt * 0.06); ctx.stroke();
+      // tronco / camisa
+      ctx.fillStyle = goleiro ? "#19b84b" : item.ti === 0 ? "#ffffff" : "#2456c8";
+      ctx.beginPath();
+      ctx.moveTo(-larg / 2, -alt * 0.42); ctx.lineTo(-larg * 0.42, -alt * 0.82);
+      ctx.lineTo(larg * 0.42, -alt * 0.82); ctx.lineTo(larg / 2, -alt * 0.42);
+      ctx.closePath(); ctx.fill();
+      if (!goleiro && item.ti === 0) { // faixa vermelha/preta do São Paulo
+        ctx.fillStyle = "#c8102e"; ctx.fillRect(-larg * 0.46, -alt * 0.70, larg * 0.92, alt * 0.10);
+        ctx.fillStyle = "#111"; ctx.fillRect(-larg * 0.46, -alt * 0.60, larg * 0.92, alt * 0.05);
+      }
+      // braços junto ao corpo (abertos no goleiro)
+      ctx.strokeStyle = goleiro ? "#19b84b" : item.ti === 0 ? "#ffffff" : "#2456c8";
+      ctx.lineWidth = Math.max(2, larg * 0.26);
+      var abertura = goleiro ? larg * 0.95 : larg * 0.62;
+      ctx.beginPath(); ctx.moveTo(-larg * 0.42, -alt * 0.78);
+      ctx.lineTo(-abertura, -alt * (goleiro ? 0.72 : 0.48));
+      ctx.moveTo(larg * 0.42, -alt * 0.78);
+      ctx.lineTo(abertura, -alt * (goleiro ? 0.72 : 0.48)); ctx.stroke();
+      // cabeça + número
+      ctx.fillStyle = "#c98d64";
+      ctx.beginPath(); ctx.arc(0, -alt * 0.92, larg * 0.30, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = goleiro || item.ti === 1 ? "#fff" : "#111";
+      ctx.font = "bold " + Math.max(7, alt * 0.20) + "px system-ui";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(j.numero, 0, -alt * 0.50);
+      ctx.restore();
+      if (j.comBola) {
+        ctx.fillStyle = "rgba(0,0,0,.68)";
+        ctx.font = "bold 10.5px system-ui"; ctx.textAlign = "center";
+        var rotulo = j.nome.toUpperCase();
+        var largura = ctx.measureText(rotulo).width + 12;
+        ctx.fillRect(p.x - largura / 2, p.y - alt - 24, largura, 16);
+        ctx.fillStyle = "#ffd23f"; ctx.fillText(rotulo, p.x, p.y - alt - 16);
+        ctx.strokeStyle = "rgba(255,210,63,.9)"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.ellipse(p.x, p.y + 2, larg, larg * 0.34, 0, 0, Math.PI * 2); ctx.stroke();
+      }
+    });
+    // Bola
+    var pb = proj(frame.bola.x, frame.bola.y);
+    ctx.fillStyle = "rgba(0,0,0,.35)";
+    ctx.beginPath(); ctx.ellipse(pb.x, pb.y + 2, 7 * pb.escala, 2.6 * pb.escala, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(pb.x, pb.y - 4 * pb.escala, Math.max(3, 5.5 * pb.escala), 0, Math.PI * 2);
+    ctx.fillStyle = "#fff"; ctx.fill(); ctx.strokeStyle = "#111"; ctx.lineWidth = 1.2; ctx.stroke();
+    // Vinheta de transmissão
+    var vin = ctx.createRadialGradient(W/2, H/2, H*0.35, W/2, H/2, H*0.85);
+    vin.addColorStop(0, "rgba(0,0,0,0)"); vin.addColorStop(1, "rgba(0,0,0,.28)");
+    ctx.fillStyle = vin; ctx.fillRect(0, 0, W, H);
+    $("cameraChip").textContent =
+      frame.replay ? "REPLAY — ATRÁS DO GOL" :
+      modo === "gol" ? "CÂMERA ATRÁS DO GOL" :
+      modo === "close" ? "CLOSE — ACOMPANHAMENTO" : "CÂMERA AMPLA";
+  }
+
+  function mostrarEventosAte(frame) {
+    while (eventoMostrado < resultado.eventos.length) {
+      var ev = resultado.eventos[eventoMostrado];
+      var evSegundos = (ev.tempo === 1 ? 0 : 45 * 60 + resultado.acrescimos[0] * 60 + 30)
+        + (parseInt(ev.relogio.slice(0, 2), 10) - (ev.tempo === 1 ? 0 : 45)) * 60
+        + parseInt(ev.relogio.slice(3, 5), 10);
+      if (evSegundos > quadro) break;
+      eventoMostrado++;
+      if (["apito_inicial","segundo_tempo","intervalo","apito_final","gol","gol_anulado",
+           "penalti","var","amarelo","vermelho","substituicao","defesa","trave","drible",
+           "escanteio","impedimento"].indexOf(ev.tipo) < 0) continue;
+      var div = document.createElement("div");
+      if (ev.tipo === "gol") div.className = "gol";
+      div.textContent = ev.relogio + "  " + ev.texto;
+      $("eventos").prepend(div);
+      $("legenda").textContent = ev.texto;
+    }
+  }
+
+  function mostrarFim() {
+    var html = "<h3>Estatísticas</h3><table><tr><th></th>" +
+      resultado.estatisticas.map(function (s) { return "<th class='n'>" + s.time + "</th>"; }).join("") + "</tr>";
+    [["Gols","gols"],["Posse %","posse"],["Passes","passes"],["Precisão de passe %","precisaoPasse"],
+     ["Chutes","chutes"],["Chutes no gol","chutesNoGol"],["xG","xg"],["Defesas","defesas"],
+     ["Faltas","faltas"],["Amarelos","amarelos"],["Vermelhos","vermelhos"],
+     ["Escanteios","escanteios"],["Impedimentos","impedimentos"],["Substituições","substituicoes"]
+    ].forEach(function (linha) {
+      html += "<tr><td>" + linha[0] + "</td>" + resultado.estatisticas.map(function (s) {
+        return "<td class='n'>" + s[linha[1]] + "</td>"; }).join("") + "</tr>";
+    });
+    html += "</table>";
+    resultado.notas.forEach(function (lista, ti) {
+      html += "<h3>Notas — " + resultado.times[ti] + "</h3><table>" +
+        "<tr><th>Jogador</th><th>Pos</th><th class='n'>Min</th><th class='n'>Gols</th>" +
+        "<th class='n'>Assist.</th><th class='n'>Nota</th></tr>" +
+        lista.map(function (n) {
+          return "<tr><td>" + n.numero + " " + n.nome + "</td><td>" + n.posicao +
+            "</td><td class='n'>" + n.minutos + "</td><td class='n'>" + n.gols +
+            "</td><td class='n'>" + n.assistencias + "</td><td class='n'><b>" +
+            n.nota.toFixed(1) + "</b></td></tr>";
+        }).join("") + "</table>";
+    });
+    $("fim").innerHTML = html;
+  }
+
+  function passo(ts) {
+    if (!tocando) return;
+    if (ultimoTs == null) ultimoTs = ts;
+    var dtReal = (ts - ultimoTs) / 1000;
+    ultimoTs = ts;
+    var velocidade = parseFloat($("velocidade").value);
+    var frameAtual = resultado.frames[Math.min(Math.floor(quadro), resultado.frames.length - 1)];
+    // Replay nas interrupções em câmera lenta; bola rolando nunca é pulada.
+    var fator = frameAtual.replay ? 0.35 : 1;
+    quadro += dtReal * velocidade * fator;
+    if (quadro >= resultado.frames.length - 1) {
+      quadro = resultado.frames.length - 1;
+      tocando = false;
+      $("btnPausa").disabled = true;
+      mostrarFim();
+    }
+    var frame = resultado.frames[Math.floor(quadro)];
+    var proximo = resultado.frames[Math.min(Math.floor(quadro) + 1, resultado.frames.length - 1)];
+    desenhar(interpolar(frame, proximo, quadro - Math.floor(quadro)), quadro);
+    $("bugGols").textContent = frame.placar[0] + " x " + frame.placar[1];
+    $("gols").textContent = frame.placar[0] + " x " + frame.placar[1];
+    $("bugRelogio").textContent = frame.relogio;
+    $("relogio").textContent = frame.relogio +
+      (frame.minuto >= 45 && frame.tempo === 1 ? " (+" + resultado.acrescimos[0] + ")" :
+       frame.minuto >= 90 ? " (+" + resultado.acrescimos[1] + ")" : "");
+    $("replay").style.display = frame.replay ? "block" : "none";
+    mostrarEventosAte(frame);
+    if (tocando) requestAnimationFrame(passo);
+  }
+
+  function simular() {
+    var semAtributos = $("semAtributos").checked;
+    resultado = MB.Simulacao.simularPartida({
+      semente: $("semente").value || "classico-1",
+      mandante: montarTime("São Paulo Futebol Clube", NOMES.mandante,
+        parseInt($("forcaMandante").value, 10), semAtributos),
+      visitante: montarTime("Visitante", NOMES.visitante,
+        parseInt($("forcaVisitante").value, 10), semAtributos)
+    });
+    quadro = 0; eventoMostrado = 0; ultimoTs = null;
+    camera = { centro: 0, lateral: 32, janela: 62, modo: "ampla" };
+    prepararCortes();
+    $("eventos").innerHTML = ""; $("fim").innerHTML = "";
+    $("resumo").textContent = "Partida simulada: " + resultado.frames.length +
+      " segundos de registro, " + resultado.passes.length + " passes, acréscimos +" +
+      resultado.acrescimos[0] + " e +" + resultado.acrescimos[1] +
+      " (semente “" + resultado.semente + "”, código " + resultado.checksum + ").";
+    if (resultado.padroesAssumidos.length) {
+      $("padroesBox").style.display = "block";
+      $("padroes").innerHTML = resultado.padroesAssumidos.slice(0, 40)
+        .map(function (p) { return "<li>" + p + "</li>"; }).join("") +
+        (resultado.padroesAssumidos.length > 40
+          ? "<li>… e mais " + (resultado.padroesAssumidos.length - 40) + " padrões.</li>" : "");
+    } else {
+      $("padroesBox").style.display = "none";
+    }
+    tocando = true;
+    $("btnPausa").disabled = false;
+    $("btnPausa").textContent = "Pausar";
+    requestAnimationFrame(passo);
+  }
+
+  $("btnSimular").addEventListener("click", simular);
+  $("btnPausa").addEventListener("click", function () {
+    tocando = !tocando;
+    ultimoTs = null;
+    this.textContent = tocando ? "Pausar" : "Continuar";
+    if (tocando) requestAnimationFrame(passo);
+  });
+  $("btnNovaSemente").addEventListener("click", function () {
+    $("semente").value = "partida-" + Math.floor(Math.random() * 100000);
+    simular();
+  });
+  [["forcaMandante","forcaMandanteValor"],["forcaVisitante","forcaVisitanteValor"]]
+    .forEach(function (par) {
+      $(par[0]).addEventListener("input", function () { $(par[1]).textContent = this.value; });
+    });
+
+  // Campo inicial parado, para a página não abrir vazia.
+  desenhar({ tempo: 1, posse: 0, bolaRolando: false, replay: false, bola: { x: 50, y: 32 }, jogadores: [[], []] }, 0);
+})();
+</script>
+</body>
+</html>
