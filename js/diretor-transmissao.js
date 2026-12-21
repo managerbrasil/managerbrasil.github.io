@@ -95,41 +95,72 @@
   }
 
   /*
+   * Transmissão estável (correção 21/12 noite): Ricardo relatou
+   * "pulando de cena pra cena, deixa tonto, não tem algo
+   * permanente". Medido em simulação na velocidade real da
+   * partida ao vivo (1 min de jogo = 1,7 s reais): 54,7 cortes
+   * por minuto real, plano mediano de 1,0 s. Agora a imagem
+   * permanente é a ampla atrás do lance; close/lateral só em
+   * progressão clara E sustentada, com histerese forte (entrar é
+   * bem mais difícil que sair) e tempo mínimo de plano em
+   * segundos REAIS bem maior. Meta: poucos cortes por minuto.
+   */
+  var MINIMO_PLANO = { ampla: 6, acompanhamento: 5, close: 5,
+                       lateral: 5, atras_gol: 3, replay: 3 };
+  var SUSTENTAR_CANDIDATO = 1.5; // s reais de candidato antes do corte
+
+  /*
    * Plano de campo para o estado atual do registro.
-   * ctx: { planoAnterior, segundosNoPlano, eventoRecente }
-   * eventoRecente: tipo do último evento grande do motor
-   * ("gol", "defesa", "trave", "fora", "bloqueio"...) ou null.
+   * ctx: { planoAnterior, segundosNoPlano, eventoRecente,
+   *        segundosCandidato }
+   * Tempos em segundos REAIS de tela. eventoRecente: tipo do
+   * último evento grande do motor ou null.
    */
   function planoCampo(estado, ctx) {
     ctx = ctx || {};
     if (!estado) return "ampla";
-    if (estado.replay) return "replay";
+    var anterior = ctx.planoAnterior || "ampla";
+    // Sem histórico (decisão avulsa), não há plano para segurar.
+    var noPlano = ctx.planoAnterior ? (ctx.segundosNoPlano || 0) : 1e9;
+    if (estado.replay) return "replay"; // replay corta na hora
     var ev = ctx.eventoRecente;
+    // Só finalização de verdade corta para atrás do gol; chute
+    // para fora/bloqueio/drible/cruzamento não trocam a cena.
     if (ev === "gol" || ev === "defesa" || ev === "trave" ||
-        ev === "chute_fora" || ev === "bloqueio" || ev === "penalti") {
+        ev === "penalti") {
       return "atras_gol";
     }
-    if (ev === "cruzamento") return "lateral";
-    if (ev === "drible") return "close";
-    if (!estado.bolaRolando || !estado.portador) return "ampla";
-    var prog = progresso(estado);
-    var lat = lateralidade(estado);
-    var vel = estado.velocidadeBola || 0;
     var plano;
-    if (prog >= 78 && lat >= 0.55) plano = "lateral";       // cruzamento
-    else if (prog >= 45 && lat >= 0.72 && vel >= 6) plano = "lateral"; // corrida na ponta
-    else if (prog >= 68 && vel >= 4) plano = "close";       // condução/drible
-    else if (prog >= 80) plano = "close";                   // pressão na área
-    else if (prog >= 52 && vel >= 3) plano = "acompanhamento";
-    else plano = "ampla";
-    // Tempo mínimo de plano: transmissão não pisca de câmera.
-    // Replay e atrás do gol cortam na hora (são o lance).
-    var anterior = ctx.planoAnterior;
-    if (anterior && anterior !== plano &&
-        anterior !== "replay" && anterior !== "atras_gol" &&
-        (ctx.segundosNoPlano || 0) < 1.1) {
-      return anterior;
+    if (!estado.bolaRolando || !estado.portador) {
+      plano = "ampla";
+    } else {
+      var prog = progresso(estado);
+      var lat = lateralidade(estado);
+      var vel = estado.velocidadeBola || 0;
+      // Histerese: quem já está no plano sai por limiar frouxo;
+      // quem está fora só entra por limiar apertado.
+      if (anterior === "lateral" && prog >= 45 && lat >= 0.45) {
+        plano = "lateral";
+      } else if (anterior === "close" && prog >= 62) {
+        plano = "close";
+      } else if (anterior === "acompanhamento" && prog >= 50 &&
+                 vel >= 2) {
+        plano = "acompanhamento";
+      } else if (prog >= 82 && lat >= 0.60) plano = "lateral";
+      else if (prog >= 58 && lat >= 0.82 && vel >= 8) plano = "lateral";
+      else if (prog >= 72 && vel >= 4) plano = "close";
+      else if (prog >= 86) plano = "close";
+      else if (prog >= 60 && vel >= 3) plano = "acompanhamento";
+      else plano = "ampla";
     }
+    if (plano === anterior) return plano;
+    // Tempo mínimo do plano atual (replay/atras_gol já cortaram
+    // acima; sair deles também respeita o mínimo).
+    if (noPlano < (MINIMO_PLANO[anterior] || 5)) return anterior;
+    // Candidato precisa se sustentar: oscilação de um instante
+    // não vira corte. Sem a informação (testes unitários), vale.
+    if (ctx.segundosCandidato != null &&
+        ctx.segundosCandidato < SUSTENTAR_CANDIDATO) return anterior;
     return plano;
   }
 
@@ -240,6 +271,8 @@
     categoriaVideo: categoriaVideo,
     poseCamera: poseCamera,
     poseSegura: poseSegura,
+    MINIMO_PLANO: MINIMO_PLANO,
+    SUSTENTAR_CANDIDATO: SUSTENTAR_CANDIDATO,
     plano: function () { return planoAtual; },
     ativo: function () { return !!ligadoAgora; }
   };
@@ -250,6 +283,8 @@
   var ligadoAgora = false;
   var desligadoPorErro = false;
   var desdePlano = 0;          // performance.now() da última troca
+  var candidato = "ampla";     // plano candidato e desde quando
+  var candidatoDesde = 0;
   var ultimoVideoEm = -1e9;    // último corte de vídeo do diretor
   var jaMostrou = {};          // categorias de vídeo já usadas
   var partidaVista = null;     // reseta jaMostrou a cada partida
@@ -289,7 +324,7 @@
       var minEv = (+partes[0] || 0) + (+partes[1] || 0) / 60 +
         (e.tempo === 2 ? 45 : 0);
       if (minEv > minAbs) continue;
-      if (minAbs - minEv > 0.6) break;
+      if (minAbs - minEv > 0.25) break;
       if (["gol", "defesa", "trave", "chute_fora", "bloqueio",
            "penalti", "cruzamento", "drible"].indexOf(e.tipo) >= 0) {
         achado = e.tipo; break;
@@ -333,7 +368,11 @@
     if (arena && arena.classList.contains("mostra") &&
         arena.querySelector("video")) return false;
     var bolaParada = !est.bolaRolando;
-    var intervalo = bolaParada ? 16000 : 26000;
+    // Vídeo de reação é corte de cena: espaçado de verdade para
+    // não deixar tonto (antes 16/26 s). Entrada/confronto no
+    // começo podem vir em sequência curta.
+    var abertura = (a.relogio || 0) < 3;
+    var intervalo = abertura ? 8000 : (bolaParada ? 45000 : 90000);
     if (agora - ultimoVideoEm < intervalo) return false;
     var clube = function (lado) {
       var c = a.S.clubes[a.P.t[lado].id];
@@ -399,14 +438,24 @@
     // Vídeo real tem prioridade nos momentos dele; campo nos outros.
     if (tentarVideo(a, est, agora)) return;
     if (MB.videos && MB.videos._cena && MB.videos._cena()) return;
+    // Candidato a novo plano precisa se sustentar antes do corte.
+    var bruto = planoCampo(est, {
+      planoAnterior: planoAtual,
+      segundosNoPlano: (agora - desdePlano) / 1000,
+      eventoRecente: lanceAnimando() ? null : eventoRecente(a)
+    });
+    if (bruto !== candidato) { candidato = bruto; candidatoDesde = agora; }
     var novo = planoCampo(est, {
       planoAnterior: planoAtual,
       segundosNoPlano: (agora - desdePlano) / 1000,
+      segundosCandidato: (agora - candidatoDesde) / 1000,
       eventoRecente: lanceAnimando() ? null : eventoRecente(a)
     });
     if (novo !== planoAtual) {
       planoAtual = novo;
       desdePlano = agora;
+      candidato = novo;
+      candidatoDesde = agora;
     }
     mostrarChip("● " + (ROTULOS[planoAtual] || planoAtual));
   }
@@ -470,7 +519,7 @@
             alvoSuave = { x: ultimoEstado.bola.x, y: 1,
                           z: ultimoEstado.bola.y };
           }
-          var suave = 1 - Math.pow(0.0015, dt);
+          var suave = 1 - Math.pow(0.08, dt); // transição lenta, sem tranco
           ["x", "y", "z"].forEach(function (eixo) {
             posSuave[eixo] = lerp(posSuave[eixo], pose.pos[eixo], suave);
             alvoSuave[eixo] = lerp(alvoSuave[eixo], pose.alvo[eixo], suave);
@@ -481,7 +530,7 @@
           }
           camera.position.set(posSuave.x, posSuave.y, posSuave.z);
           camera.lookAt(alvoSuave.x, alvoSuave.y, alvoSuave.z);
-          return lerp(fov, pose.fov, 0.6);
+          return lerp(fov, pose.fov, 0.08);
         } catch (e) {
           return fov;
         }

@@ -147,16 +147,18 @@
       ? estado.bola.x : 100 - estado.bola.x;
   }
 
-  // "ampla" = câmera TV de sempre; "perto" = acompanhamento baixo e
-  // de lado na condução/drible em progressão (referência do Ricardo).
-  // Histerese para não piscar: entra fundo e rápido, sai recuando.
+  // "ampla" = câmera TV de sempre (imagem permanente da
+  // transmissão); "perto" = acompanhamento baixo e de lado só em
+  // progressão clara e funda. Histerese forte (21/12 noite:
+  // cortes demais deixavam o Ricardo tonto): entra bem fundo e
+  // rápido, sai recuando de verdade.
   function modoCamera(estado, modoAnterior) {
     if (!estado || !estado.bolaRolando || !estado.portador) return "ampla";
     var prog = progresso(estado);
     if (modoAnterior === "perto") {
-      return prog >= 52 && estado.velocidadeBola >= 2 ? "perto" : "ampla";
+      return prog >= 58 && estado.velocidadeBola >= 2 ? "perto" : "ampla";
     }
-    return prog >= 62 && estado.velocidadeBola >= 4 ? "perto" : "ampla";
+    return prog >= 74 && estado.velocidadeBola >= 5 ? "perto" : "ampla";
   }
 
   /*
@@ -425,7 +427,7 @@
           ultimoOlho = agora;
           var querPerto = elegivel(a) && plano === "tv" &&
             !lanceAnimando() && modoAtual === "perto" && ultimoEstado;
-          mistura = clamp(mistura + (querPerto ? dt / 0.6 : -dt / 0.6), 0, 1);
+          mistura = clamp(mistura + (querPerto ? dt / 1.6 : -dt / 1.6), 0, 1);
           if (mistura <= 0 || !ultimoEstado) {
             posSuave = alvoSuave = null;
             return fov;
@@ -448,7 +450,7 @@
                          z: camera.position.z };
             alvoSuave = { x: est.bola.x, y: 1, z: est.bola.y };
           }
-          var suave = 1 - Math.pow(0.0015, dt); // perseguição macia
+          var suave = 1 - Math.pow(0.08, dt); // perseguição lenta, sem tranco
           ["x", "y", "z"].forEach(function (eixo) {
             posSuave[eixo] = lerp(posSuave[eixo], destino[eixo], suave);
             alvoSuave[eixo] = lerp(alvoSuave[eixo], alvo[eixo], suave);
