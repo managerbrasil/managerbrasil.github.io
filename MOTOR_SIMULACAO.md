@@ -130,3 +130,87 @@ copiar lance do vídeo de referência e sem predeterminar placar:
    animações novos (ou os vídeos gerados por clube). O caminho prático é
    híbrido: motor decide -> campo mostra o lance -> vídeo do clube entra
    nos momentos grandes, tudo com o mesmo placar/relógio do registro.
+
+## Diretor de transmissão da partida inteira (21/12, noite)
+
+O vídeo de referência do Ricardo é a linguagem da partida inteira,
+não um corte isolado. `js/diretor-transmissao.js` lê o registro do
+motor (frames + eventos) e dirige a apresentação do apito inicial
+ao final numa sequência contínua de planos:
+
+`entrada (vídeo) → confronto (vídeo) → ampla atrás do lance →
+acompanhamento na progressão → close na condução/drible → lateral
+baixa na corrida pela ponta e no cruzamento → atrás do gol na
+finalização → replay → reação do técnico (vídeo) → ampla…` até o
+vídeo de fim de jogo. Um selo no canto do campo mostra o plano
+atual ("● Close na condução", "● Lateral baixa"…).
+
+- **Planos nascem do estado simulado**: posse, progresso rumo ao
+  gol, lateralidade, velocidade da bola, bola parada, marca de
+  replay e evento recente do motor (drible → close, cruzamento →
+  lateral baixa, gol/defesa/trave → atrás do gol). Tempo mínimo de
+  plano evita piscar de câmera; replay e finalização cortam na hora.
+- **Vídeo real como imagem principal** nos momentos dele (entrada,
+  confronto, lance a lance, orientação/reação na bola parada,
+  encarada no fim do 1º tempo, técnico rival). A escolha do clipe
+  passa por `MB.videos.clipe/_tocar`, então as travas de avatar
+  (rosto do Ricardo só se o avatar dele for escolhido) e de clube
+  certo (clipe só do clube/oponente da partida) valem como antes —
+  o diretor nunca escolhe arquivo direto. Sem clipe real do
+  momento, fica o campo; nunca entra imagem de outro clube.
+- **Campo 3D entre os vídeos** seguindo os frames
+  (`js/campo-motor.js`), com a câmera do diretor por cima da TV:
+  ampla delega para a câmera de sempre; acompanhamento, close,
+  lateral baixa e atrás do gol têm pose própria com suavização.
+  Durante a coreografia de lance/replay quem manda é o lance
+  (goleiro em quadro); o diretor retoma depois.
+- Placar/relógio são os da tela — mesmo relógio dos frames e dos
+  eventos. Nada copia o lance do vídeo de referência nem
+  predetermina placar: o motor decide, o diretor mostra.
+- Fallback total sem motor novo/frames, em sala online ou com
+  `localStorage "mb-diretor-transmissao" = "nao"`. Testes:
+  `node --test testes/diretor-transmissao.test.js` (sequência de
+  planos, tempo mínimo, poses, categoria por momento e partida
+  inteira amostrada do registro).
+
+Limite honesto de hoje: só existem clipes reais de técnico/reação
+(e um `lance_a_lance` do São Paulo Futebol Clube restrito ao
+clássico contra o Sport Club Corinthians Paulista). Os planos de
+jogo são mostrados pelo campo 3D seguindo o motor até a biblioteca
+abaixo existir.
+
+## Vídeo inteiro por clube — plano para 27/12
+
+Para a partida inteira ser vídeo real nesse estilo, cada clube
+precisa de uma biblioteca de planos gerada da **mesma folha de
+referência** (mesmos jogadores, uniformes, estádio, torcida, bola
+e gráficos em todos os clipes), **neutra de adversário** salvo
+clipes de clássico marcados `soContra`, registrada no manifest
+com `categoria`, `perfil`, `quem`, `clube` e `soContra` quando
+couber. Categorias por plano do diretor:
+
+| Plano do diretor | Categoria nova | Estado hoje |
+|---|---|---|
+| Entrada | `entrada_times` (times entrando, túnel, hino) | só `entrada` do técnico |
+| Ampla atrás do lance | `lance_ampla` (jogo corrido neutro, loop) | só SPFC x Corinthians |
+| Acompanhamento | `lance_acompanhamento` (progressão pelo meio) | falta |
+| Close condução/drible | `lance_conducao`, `lance_drible` | falta (`lance_drible` na fila) |
+| Lateral baixa | `lance_corrida_lateral`, `lance_cruzamento` | falta |
+| Atrás do gol | `lance_finalizacao`, `lance_defesa` (goleiro voando) | falta (`lance_defesa`, `lance_gol_rede` na fila) |
+| Replay | reaproveita finalização/defesa em câmera lenta | campo 3D |
+| Reação do técnico | `tecnico`, `gol_favor/contra`, `quase`, `reclamacao`, `var`, `substituicao`, `encarada`, `confronto`, fins | SPFC completo; demais clubes só `tecnico` genérico (6 clubes) ou avatar |
+| Torcida | `torcida_gol`, `torcida_tensa`, `torcida_festa` | na fila da outra sessão |
+| Bola parada | `lance_falta`, `lance_penalti`, `lance_escanteio`, `lance_cabeca`, `lance_trave`, `lance_caneta`, `lance_carrinho`, `lance_angulo` | na fila da outra sessão |
+
+Ordem sugerida quando o limite de vídeos renovar (27/12, 17h),
+confirmando cada leva com o Ricardo: (1) fila já preparada —
+técnicos genéricos dos próximos 6 clubes e resto do Técnico 1;
+(2) planos de jogo neutros do São Paulo Futebol Clube
+(`lance_ampla`, `lance_conducao`, `lance_drible`,
+`lance_corrida_lateral`, `lance_cruzamento`, `lance_finalizacao`,
+`lance_defesa`) a partir da folha do `lance_a_lance` aprovado, sem
+identidade de adversário; (3) mesmos planos clube a clube, na
+ordem dos genéricos; (4) torcida e bola parada. Cada clipe entra
+no manifest com as travas acima e o diretor passa a usá-lo como
+imagem principal do plano correspondente sem mudar código — só
+registrar a categoria no mapa de planos quando ela existir.
