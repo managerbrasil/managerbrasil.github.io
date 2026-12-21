@@ -78,8 +78,18 @@ rolando/parada, marca de replay), `estatisticas`, `notas` por jogador,
   a partida ao vivo usa os elencos reais do save.
 - Lance decisivo interativo não dispara no motor novo (nascia dentro
   do motor antigo); comandos de técnico continuam valendo.
-- O campo 3D anima cada evento como hoje; os frames segundo a segundo
-  ficam em `P.motor.frames` para a próxima etapa consumir.
+- O campo 3D segue o motor segundo a segundo (`js/campo-motor.js`):
+  os 22 jogadores e a bola ocupam as posições interpoladas de
+  `P.motor.frames` no relógio da tela, na prancheta 2D e no 3D, com
+  diretor de câmera (ampla vertical; perto, baixo e de lado na
+  condução/drible em progressão; cortes de finalização/replay de
+  sempre, goleiro em quadro). Durante a coreografia de um lance,
+  quem manda é a animação do lance; depois o campo volta ao frame
+  com transição curta. Reposição de bola é corte, não voo.
+  Como a partida ao vivo roda acelerada (normal = 1 min de jogo a
+  cada 1,7 s reais), seguir o registro é ver o jogo em avanço
+  rápido fiel ao motor; Lento lê melhor. Desligar:
+  `localStorage "mb-campo-motor" = "nao"`.
 - Renderização da página de teste é 2D em canvas.
 
 ## Apresentação estilo transmissão (referência: vídeo São Paulo Futebol Clube)
@@ -104,19 +114,18 @@ copiar lance do vídeo de referência e sem predeterminar placar:
 1. **Já dá no navegador (feito):** motor determinístico completo,
    apresentação 2D em perspectiva guiada pelo registro e motor ligado
    na partida ao vivo com escalações/atributos reais e comandos do
-   técnico re-simulando só o futuro. Próximo passo barato: campo 3D
-   consumindo `P.motor.frames` para posição contínua dos 22 + bola.
+   técnico re-simulando só o futuro e campo 3D/prancheta seguindo
+   `P.motor.frames` segundo a segundo (`js/campo-motor.js`).
 2. **Vídeos por clube (a partir de 27/12, quando o limite renovar):**
    biblioteca de clipes por clube/categoria já desenhada no prompt de
    vídeos. O diretor de câmera passa a disparar o clipe certo do evento
    que o motor gerou (gol, defesa, drible, técnico) na área principal,
    com a trava de clube certo — vídeo mostra, motor decide.
-3. **Fonte não minificada:** o site publicado é minificado; para o campo
-   3D consumir os frames deste motor (22 jogadores + bola, 1/s,
-   interpolável), o ideal é a fonte original do projeto. Sem ela, dá para
-   evoluir o 2D em perspectiva e os cortes de vídeo, mas modelos 3D,
-   animações por ação (caneta, bicicleta, cobertura) e física fina ficam
-   limitados.
+3. **Fonte não minificada:** o site publicado é minificado; o campo 3D
+   já consome os frames por um módulo legível por cima
+   (`js/campo-motor.js`, sem editar os minificados), mas modelos 3D,
+   animações por ação (caneta, bicicleta, cobertura) e física fina
+   continuam exigindo a fonte original do projeto.
 4. **Modelos/animações:** realismo de jogador de verdade exige modelos e
    animações novos (ou os vídeos gerados por clube). O caminho prático é
    híbrido: motor decide -> campo mostra o lance -> vídeo do clube entra
