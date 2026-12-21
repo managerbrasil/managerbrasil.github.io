@@ -1,6 +1,6 @@
 {
  "versao": 3,
- "descricao": "Biblioteca de videos da partida. clubes: so tecnicos genericos (padrao/adversario). perfis tecnico-1, ricardo e tecnico-negro: so aparecem se o jogador escolher esse avatar (video e poster). Clube sem generico nao tem entrada aqui: cai no elenco/campinho, nunca no poster do Ricardo.",
+ "descricao": "Biblioteca de videos da partida. clubes: so tecnicos genericos (padrao/adversario). perfis tecnico-1, ricardo e tecnico-negro: so aparecem se o jogador escolher esse avatar (video e poster). Identidade de clube: clipe com campo clube so aparece representando esse clube; clipe com soContra (ex.: confronto e lance_a_lance do prototipo Sao Paulo Futebol Clube x Sport Club Corinthians Paulista) so aparece quando o adversario e aquele clube. Sem clipe adequado, cai em corte neutro do proprio clube/perfil ou no campo, nunca em imagem de clube errado.",
  "clubes": {
   "atletico-mineiro": {
    "id": 1016,
@@ -10,7 +10,8 @@
      "video": "atletico-mineiro/tecnico.mp4",
      "poster": "atletico-mineiro/tecnico.jpg",
      "duracao": 10,
-     "quem": "generico"
+     "quem": "generico",
+     "clube": 1016
     }
    }
   },
@@ -22,13 +23,15 @@
      "video": "corinthians/tecnico.mp4",
      "poster": "corinthians/tecnico.jpg",
      "duracao": 10,
-     "quem": "generico"
+     "quem": "generico",
+     "clube": 2727
     },
     "tecnico_rival": {
      "duracao": 10,
      "poster": "corinthians/tecnico_rival.jpg",
      "video": "corinthians/tecnico_rival.mp4",
-     "quem": "generico"
+     "quem": "generico",
+     "clube": 2727
     }
    }
   },
@@ -40,7 +43,8 @@
      "video": "flamengo/tecnico.mp4",
      "poster": "flamengo/tecnico.jpg",
      "duracao": 10,
-     "quem": "generico"
+     "quem": "generico",
+     "clube": 4058
     }
    }
   },
@@ -52,7 +56,8 @@
      "video": "gremio/tecnico.mp4",
      "poster": "gremio/tecnico.jpg",
      "duracao": 10,
-     "quem": "generico"
+     "quem": "generico",
+     "clube": 4586
     }
    }
   },
@@ -64,7 +69,8 @@
      "video": "palmeiras/tecnico.mp4",
      "poster": "palmeiras/tecnico.jpg",
      "duracao": 10,
-     "quem": "generico"
+     "quem": "generico",
+     "clube": 8542
     }
    }
   },
@@ -76,7 +82,8 @@
      "video": "vasco/tecnico.mp4",
      "poster": "vasco/tecnico.jpg",
      "duracao": 10,
-     "quem": "generico"
+     "quem": "generico",
+     "clube": 1663
     }
    }
   }
@@ -213,7 +220,8 @@
      "duracao": 10,
      "poster": "sao-paulo/tecnico.jpg",
      "video": "sao-paulo/tecnico.mp4",
-     "quem": "ricardo"
+     "quem": "ricardo",
+     "clube": 9442
     }
    },
    "clubes": {
@@ -222,7 +230,8 @@
       "duracao": 10,
       "poster": "america-mineiro/tecnico.jpg",
       "video": "america-mineiro/tecnico.mp4",
-      "quem": "ricardo"
+      "quem": "ricardo",
+      "clube": 660
      }
     },
     "1021": {
@@ -230,7 +239,8 @@
       "duracao": 10,
       "poster": "athletico-paranaense/tecnico.jpg",
       "video": "athletico-paranaense/tecnico.mp4",
-      "quem": "ricardo"
+      "quem": "ricardo",
+      "clube": 1021
      }
     },
     "1227": {
@@ -238,7 +248,8 @@
       "duracao": 10,
       "poster": "bahia/tecnico.jpg",
       "video": "bahia/tecnico.mp4",
-      "quem": "ricardo"
+      "quem": "ricardo",
+      "clube": 1227
      }
     },
     "1783": {
@@ -246,7 +257,8 @@
       "duracao": 10,
       "poster": "botafogo/tecnico.jpg",
       "video": "botafogo/tecnico.mp4",
-      "quem": "ricardo"
+      "quem": "ricardo",
+      "clube": 1783
      }
     },
     "1818": {
@@ -254,7 +266,8 @@
       "duracao": 10,
       "poster": "bragantino/tecnico.jpg",
       "video": "bragantino/tecnico.mp4",
-      "quem": "ricardo"
+      "quem": "ricardo",
+      "clube": 1818
      }
     },
     "2318": {
@@ -262,7 +275,8 @@
       "duracao": 10,
       "poster": "ceara/tecnico.jpg",
       "video": "ceara/tecnico.mp4",
-      "quem": "ricardo"
+      "quem": "ricardo",
+      "clube": 2318
      }
     },
     "2412": {
@@ -270,7 +284,8 @@
       "duracao": 10,
       "poster": "chapecoense/tecnico.jpg",
       "video": "chapecoense/tecnico.mp4",
-      "quem": "ricardo"
+      "quem": "ricardo",
+      "clube": 2412
      }
     },
     "2733": {
@@ -278,7 +293,8 @@
       "duracao": 10,
       "poster": "coritiba/tecnico.jpg",
       "video": "coritiba/tecnico.mp4",
-      "quem": "ricardo"
+      "quem": "ricardo",
+      "clube": 2733
      }
     },
     "2833": {
@@ -286,7 +302,8 @@
       "duracao": 10,
       "poster": "cruzeiro/tecnico.jpg",
       "video": "cruzeiro/tecnico.mp4",
-      "quem": "ricardo"
+      "quem": "ricardo",
+      "clube": 2833
      }
     },
     "3835": {
@@ -294,7 +311,8 @@
       "duracao": 10,
       "poster": "cuiaba/tecnico.jpg",
       "video": "cuiaba/tecnico.mp4",
-      "quem": "ricardo"
+      "quem": "ricardo",
+      "clube": 3835
      }
     },
     "4092": {
@@ -302,7 +320,8 @@
       "duracao": 10,
       "poster": "fluminense/tecnico.jpg",
       "video": "fluminense/tecnico.mp4",
-      "quem": "ricardo"
+      "quem": "ricardo",
+      "clube": 4092
      }
     },
     "4132": {
@@ -310,7 +329,8 @@
       "duracao": 10,
       "poster": "fortaleza/tecnico.jpg",
       "video": "fortaleza/tecnico.mp4",
-      "quem": "ricardo"
+      "quem": "ricardo",
+      "clube": 4132
      }
     },
     "4465": {
@@ -318,7 +338,8 @@
       "duracao": 10,
       "poster": "goias/tecnico.jpg",
       "video": "goias/tecnico.mp4",
-      "quem": "ricardo"
+      "quem": "ricardo",
+      "clube": 4465
      }
     },
     "5396": {
@@ -326,7 +347,8 @@
       "duracao": 10,
       "poster": "internacional/tecnico.jpg",
       "video": "internacional/tecnico.mp4",
-      "quem": "ricardo"
+      "quem": "ricardo",
+      "clube": 5396
      }
     },
     "5689": {
@@ -334,7 +356,8 @@
       "duracao": 10,
       "poster": "juventude/tecnico.jpg",
       "video": "juventude/tecnico.mp4",
-      "quem": "ricardo"
+      "quem": "ricardo",
+      "clube": 5689
      }
     },
     "7408": {
@@ -342,7 +365,8 @@
       "duracao": 10,
       "poster": "mirassol/tecnico.jpg",
       "video": "mirassol/tecnico.mp4",
-      "quem": "ricardo"
+      "quem": "ricardo",
+      "clube": 7408
      }
     },
     "9475": {
@@ -350,7 +374,8 @@
       "duracao": 10,
       "poster": "remo/tecnico.jpg",
       "video": "remo/tecnico.mp4",
-      "quem": "ricardo"
+      "quem": "ricardo",
+      "clube": 9475
      }
     },
     "5473": {
@@ -358,7 +383,8 @@
       "duracao": 10,
       "poster": "santos/tecnico.jpg",
       "video": "santos/tecnico.mp4",
-      "quem": "ricardo"
+      "quem": "ricardo",
+      "clube": 5473
      }
     },
     "9442": {
@@ -366,73 +392,91 @@
       "duracao": 10,
       "poster": "sao-paulo/tecnico.jpg",
       "video": "sao-paulo/tecnico.mp4",
-      "quem": "ricardo"
+      "quem": "ricardo",
+      "clube": 9442
      },
      "confronto": {
       "duracao": 10,
       "poster": "sao-paulo/confronto.jpg",
       "video": "sao-paulo/confronto.mp4",
-      "quem": "ricardo"
+      "quem": "ricardo",
+      "clube": 9442,
+      "soContra": [
+       2727
+      ]
      },
      "entrada": {
       "duracao": 10,
       "poster": "sao-paulo/entrada.jpg",
       "video": "sao-paulo/entrada.mp4",
-      "quem": "ricardo"
+      "quem": "ricardo",
+      "clube": 9442
      },
      "gol_contra": {
       "video": "sao-paulo/gol_contra.mp4",
       "poster": "sao-paulo/gol_contra.jpg",
       "duracao": 10,
-      "quem": "ricardo"
+      "quem": "ricardo",
+      "clube": 9442
      },
      "gol_favor": {
       "duracao": 10,
       "poster": "sao-paulo/gol_favor.jpg",
       "video": "sao-paulo/gol_favor.mp4",
-      "quem": "ricardo"
+      "quem": "ricardo",
+      "clube": 9442
      },
      "lance_a_lance": {
       "video": "sao-paulo/lance_a_lance.mp4",
       "poster": "sao-paulo/lance_a_lance.jpg",
       "duracao": 10,
-      "quem": "ricardo"
+      "quem": "ricardo",
+      "clube": 9442,
+      "soContra": [
+       2727
+      ]
      },
      "substituicao": {
       "video": "sao-paulo/substituicao.mp4",
       "poster": "sao-paulo/substituicao.jpg",
       "duracao": 10,
-      "quem": "ricardo"
+      "quem": "ricardo",
+      "clube": 9442
      },
      "reclamacao": {
       "video": "sao-paulo/reclamacao.mp4",
       "poster": "sao-paulo/reclamacao.jpg",
       "duracao": 10,
-      "quem": "ricardo"
+      "quem": "ricardo",
+      "clube": 9442
      },
      "var": {
       "video": "sao-paulo/var.mp4",
       "poster": "sao-paulo/var.jpg",
       "duracao": 10,
-      "quem": "ricardo"
+      "quem": "ricardo",
+      "clube": 9442
      },
      "fim_vitoria": {
       "video": "sao-paulo/fim_vitoria.mp4",
       "poster": "sao-paulo/fim_vitoria.jpg",
       "duracao": 10,
-      "quem": "ricardo"
+      "quem": "ricardo",
+      "clube": 9442
      },
      "fim_derrota": {
       "video": "sao-paulo/fim_derrota.mp4",
       "poster": "sao-paulo/fim_derrota.jpg",
       "duracao": 10,
-      "quem": "ricardo"
+      "quem": "ricardo",
+      "clube": 9442
      },
      "fim_empate": {
       "video": "sao-paulo/fim_empate.mp4",
       "poster": "sao-paulo/fim_empate.jpg",
       "duracao": 10,
-      "quem": "ricardo"
+      "quem": "ricardo",
+      "clube": 9442
      }
     },
     "8505": {
@@ -440,7 +484,8 @@
       "duracao": 10,
       "poster": "sport-recife/tecnico.jpg",
       "video": "sport-recife/tecnico.mp4",
-      "quem": "ricardo"
+      "quem": "ricardo",
+      "clube": 8505
      }
     },
     "2552": {
@@ -448,7 +493,8 @@
       "duracao": 10,
       "poster": "vitoria/tecnico.jpg",
       "video": "vitoria/tecnico.mp4",
-      "quem": "ricardo"
+      "quem": "ricardo",
+      "clube": 2552
      }
     },
     "4058": {
@@ -456,7 +502,8 @@
       "video": "avatar-ricardo/flamengo/tecnico.mp4",
       "poster": "avatar-ricardo/flamengo/tecnico.jpg",
       "duracao": 10,
-      "quem": "ricardo"
+      "quem": "ricardo",
+      "clube": 4058
      }
     },
     "8542": {
@@ -464,7 +511,8 @@
       "video": "avatar-ricardo/palmeiras/tecnico.mp4",
       "poster": "avatar-ricardo/palmeiras/tecnico.jpg",
       "duracao": 10,
-      "quem": "ricardo"
+      "quem": "ricardo",
+      "clube": 8542
      }
     },
     "2727": {
@@ -472,7 +520,8 @@
       "video": "avatar-ricardo/corinthians/tecnico.mp4",
       "poster": "avatar-ricardo/corinthians/tecnico.jpg",
       "duracao": 10,
-      "quem": "ricardo"
+      "quem": "ricardo",
+      "clube": 2727
      }
     },
     "4586": {
@@ -480,7 +529,8 @@
       "video": "avatar-ricardo/gremio/tecnico.mp4",
       "poster": "avatar-ricardo/gremio/tecnico.jpg",
       "duracao": 10,
-      "quem": "ricardo"
+      "quem": "ricardo",
+      "clube": 4586
      }
     },
     "1016": {
@@ -488,7 +538,8 @@
       "video": "avatar-ricardo/atletico-mineiro/tecnico.mp4",
       "poster": "avatar-ricardo/atletico-mineiro/tecnico.jpg",
       "duracao": 10,
-      "quem": "ricardo"
+      "quem": "ricardo",
+      "clube": 1016
      }
     },
     "1663": {
@@ -496,7 +547,8 @@
       "video": "avatar-ricardo/vasco/tecnico.mp4",
       "poster": "avatar-ricardo/vasco/tecnico.jpg",
       "duracao": 10,
-      "quem": "ricardo"
+      "quem": "ricardo",
+      "clube": 1663
      }
     }
    },
@@ -510,7 +562,8 @@
      "video": "sao-paulo/tecnico-negro/tecnico.mp4",
      "poster": "sao-paulo/tecnico-negro/tecnico.jpg",
      "duracao": 10,
-     "quem": "tecnico-negro"
+     "quem": "tecnico-negro",
+     "clube": 9442
     }
    },
    "clubes": {
@@ -519,32 +572,40 @@
       "video": "sao-paulo/tecnico-negro/entrada.mp4",
       "poster": "sao-paulo/tecnico-negro/entrada.jpg",
       "duracao": 10,
-      "quem": "tecnico-negro"
+      "quem": "tecnico-negro",
+      "clube": 9442
      },
      "tecnico": {
       "video": "sao-paulo/tecnico-negro/tecnico.mp4",
       "poster": "sao-paulo/tecnico-negro/tecnico.jpg",
       "duracao": 10,
-      "quem": "tecnico-negro"
+      "quem": "tecnico-negro",
+      "clube": 9442
      },
      "confronto": {
       "video": "sao-paulo/tecnico-negro/confronto.mp4",
       "poster": "sao-paulo/tecnico-negro/confronto.jpg",
       "duracao": 10,
-      "quem": "tecnico-negro"
+      "quem": "tecnico-negro",
+      "clube": 9442,
+      "soContra": [
+       2727
+      ]
      },
      "gol_favor": {
       "video": "sao-paulo/tecnico-negro/gol_favor.mp4",
       "poster": "sao-paulo/tecnico-negro/gol_favor.jpg",
       "duracao": 10,
-      "quem": "tecnico-negro"
+      "quem": "tecnico-negro",
+      "clube": 9442
      },
      "gol_contra": {
       "video": "sao-paulo/tecnico-negro/tecnico.mp4",
       "poster": "sao-paulo/tecnico-negro/tecnico.jpg",
       "duracao": 10,
       "fallback": true,
-      "quem": "tecnico-negro"
+      "quem": "tecnico-negro",
+      "clube": 9442
      }
     }
    },
