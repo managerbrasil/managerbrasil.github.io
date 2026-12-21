@@ -164,31 +164,72 @@
    * 0..100, y = altura, z = largura 0..64). "ampla" devolve null:
    * quem manda é a câmera TV de sempre (campo-motor/visao3d).
    */
+  /*
+   * Trava dura de câmera (correção da tela marrom, 21/12): pose só
+   * vale se estiver alta o bastante, dentro dos limites seguros do
+   * estádio, olhando para baixo em direção à bola/campo. Pose
+   * inválida => null => câmera ampla TV de sempre. Nunca céu/terra.
+   */
+  function poseSegura(pose, estado) {
+    if (!pose || !pose.pos || !pose.alvo || !estado || !estado.bola) {
+      return false;
+    }
+    var p = pose.pos, a = pose.alvo;
+    var nums = [p.x, p.y, p.z, a.x, a.y, a.z, estado.bola.x, estado.bola.y];
+    for (var i = 0; i < nums.length; i++) {
+      if (!isFinite(nums[i])) return false;
+    }
+    if (p.y < 4 || p.y > 40) return false;
+    if (p.x < -14 || p.x > 114 || p.z < -12 || p.z > 76) return false;
+    if (a.x < -4 || a.x > 104 || a.z < -4 || a.z > 68) return false;
+    var dx = a.x - p.x, dy = a.y - p.y, dz = a.z - p.z;
+    var dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
+    if (dist < 8 || dist > 42) return false;
+    // Olhar para baixo pelo menos ~12 graus: campo enche a tela.
+    if (-dy / dist < 0.21) return false;
+    // Bola perto do eixo de visão (ângulo pequeno até a bola).
+    var bx = estado.bola.x - p.x, by = 0.5 - p.y, bz = estado.bola.y - p.z;
+    var bd = Math.sqrt(bx * bx + by * by + bz * bz) || 1;
+    var cos = (dx * bx + dy * by + dz * bz) / (dist * bd);
+    return cos > 0.86;
+  }
+
   function poseCamera(plano, estado) {
     if (!estado || !estado.bola || plano === "ampla") return null;
+    if (!isFinite(estado.bola.x) || !isFinite(estado.bola.y)) return null;
     var dir = dirAtaque(estado.posse, estado.tempo);
-    var bx = estado.bola.x, bz = estado.bola.y;
+    var bx = clamp(estado.bola.x, 0, 100), bz = clamp(estado.bola.y, 0, 64);
     var lado = bz > 32 ? 1 : -1;
+    var pose = null;
     switch (plano) {
       case "acompanhamento":
-        return { pos: { x: bx - dir * 15, y: 6.5, z: bz + lado * 11 },
-                 alvo: { x: bx + dir * 9, y: 1, z: bz }, fov: 44 };
+        pose = { pos: { x: bx - dir * 17, y: 9.5, z: bz + lado * 12 },
+                 alvo: { x: bx + dir * 5, y: 0.6, z: bz }, fov: 34 };
+        break;
       case "close":
-        return { pos: { x: bx - dir * 6.5, y: 2.3, z: bz + lado * 7.5 },
-                 alvo: { x: bx + dir * 4.5, y: 1.1, z: bz }, fov: 38 };
+        pose = { pos: { x: bx - dir * 10, y: 6, z: bz + lado * 9 },
+                 alvo: { x: bx + dir * 3, y: 0.7, z: bz }, fov: 32 };
+        break;
       case "lateral":
-        return { pos: { x: bx - dir * 2, y: 1.7, z: bz + lado * 16 },
-                 alvo: { x: bx + dir * 11, y: 1.2, z: bz - lado * 4 },
-                 fov: 42 };
+        pose = { pos: { x: bx - dir * 6, y: 5.5, z: bz + lado * 17 },
+                 alvo: { x: bx + dir * 4, y: 0.7, z: bz - lado * 1 },
+                 fov: 33 };
+        break;
       case "atras_gol":
       case "replay": {
         var golX = dir > 0 ? 100 : 0;
-        return { pos: { x: golX + dir * 11, y: 4.2, z: 32 },
-                 alvo: { x: bx, y: 1.2, z: bz }, fov: 46 };
+        pose = { pos: { x: golX + dir * 13, y: 9.5, z: 32 },
+                 alvo: { x: bx, y: 0.8, z: bz }, fov: 35 };
+        break;
       }
       default:
         return null;
     }
+    pose.pos.x = clamp(pose.pos.x, -12, 112);
+    pose.pos.z = clamp(pose.pos.z, -10, 74);
+    pose.alvo.x = clamp(pose.alvo.x, 0, 100);
+    pose.alvo.z = clamp(pose.alvo.z, 0, 64);
+    return poseSegura(pose, estado) ? pose : null;
   }
 
   MB.diretorTransmissao = {
@@ -198,6 +239,7 @@
     planoCampo: planoCampo,
     categoriaVideo: categoriaVideo,
     poseCamera: poseCamera,
+    poseSegura: poseSegura,
     plano: function () { return planoAtual; },
     ativo: function () { return !!ligadoAgora; }
   };
@@ -423,6 +465,10 @@
             posSuave[eixo] = lerp(posSuave[eixo], pose.pos[eixo], suave);
             alvoSuave[eixo] = lerp(alvoSuave[eixo], pose.alvo[eixo], suave);
           });
+          if (!poseSegura({ pos: posSuave, alvo: alvoSuave }, ultimoEstado)) {
+            posSuave = alvoSuave = null;
+            return fov; // ampla TV: nunca tela marrom/vazia
+          }
           camera.position.set(posSuave.x, posSuave.y, posSuave.z);
           camera.lookAt(alvoSuave.x, alvoSuave.y, alvoSuave.z);
           return lerp(fov, pose.fov, 0.6);

@@ -400,14 +400,14 @@
           var dir = dirAtaque(est.posse, est.tempo);
           var ladoCamera = est.bola.y > 32 ? 1 : -1;
           var destino = {
-            x: est.bola.x - dir * 8,
-            y: 3.4,
-            z: est.bola.y + ladoCamera * 12
+            x: clamp(est.bola.x - dir * 13, -12, 112),
+            y: 7.5,
+            z: clamp(est.bola.y + ladoCamera * 13, -10, 74)
           };
           var alvo = {
-            x: est.bola.x + dir * 7,
-            y: 1.1,
-            z: est.bola.y
+            x: clamp(est.bola.x + dir * 4, 0, 100),
+            y: 0.7,
+            z: clamp(est.bola.y, 0, 64)
           };
           if (!posSuave) {
             posSuave = { x: camera.position.x, y: camera.position.y,
@@ -430,7 +430,7 @@
             lerp(0.6, alvoSuave.y, m),
             lerp(est.bola.y, alvoSuave.z, m)
           );
-          return lerp(fov, 38, m);
+          return lerp(fov, 33, m);
         } catch (e) {
           return fov;
         }
