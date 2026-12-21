@@ -20,3 +20,8 @@ body.tv-cheia #vp-arena{position:fixed;inset:0;z-index:49;border-radius:0}
 #vp-arena .vp-placar .vp-gols{background:#fff;color:#0b1018;font-weight:800;border-radius:3px}
 #vp-arena .vp-tarja span{border-left-color:#c8102e}
 #vp-arena .vp-cena{box-shadow:inset 0 0 120px rgba(0,0,0,.35)}
+
+/* referencia Score Match (prints do Ricardo, 21/12): campo vertical ocupando a tela em retrato */
+@media (max-width:760px) and (orientation:portrait){
+ body.em-tv:not(.tv-cheia) .campo2d-wrap .campo2d{height:64svh}
+}
