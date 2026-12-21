@@ -114,6 +114,8 @@
     });
     return {
       id: timeIdx + "-" + idx,
+      idExterno: bruto && bruto.idExterno != null ? bruto.idExterno : null,
+      instrucao: (bruto && bruto.instrucao) || null,
       nome: nome,
       posicao: pos,
       numero: (bruto && bruto.numero) || (idx + 1),
@@ -172,7 +174,10 @@
       titulares.forEach(function (j) { j.emCampo = true; j.entrou = 0; });
       return {
         nome: nome, tatica: normalizarTatica(cfg.tatica, nome, padroes),
-        jogadores: titulares.concat(banco), substituicoes: 0, gols: 0
+        jogadores: titulares.concat(banco), substituicoes: 0, gols: 0,
+        // Time do técnico humano: quem substitui é ele (comando manual),
+        // não a IA do motor. Padrão: automático.
+        subAutomatica: cfg.subAutomatica !== false
       };
     });
 
@@ -191,6 +196,16 @@
         j.deslocX = (j.posicao === "MC" && t > 1) ? (j.ordemPosicao - (t + 1) / 2) * 6 : 0;
       });
     });
+
+    // Comandos do técnico durante a partida (substituição manual, tática,
+    // formação, instrução individual). Aplicados no início do minuto
+    // indicado, SEM consumir o RNG: re-simular com a mesma semente +
+    // comandos mantém idêntico tudo o que aconteceu antes do comando —
+    // é assim que a partida ao vivo aceita ordens sem reescrever o passado.
+    var comandosPendentes = (config.comandos || []).slice().sort(function (a, b) {
+      return (a.tempo - b.tempo) || (a.minuto - b.minuto);
+    });
+    var comandosAplicados = [], comandosRejeitados = [];
 
     var eventos = [];   // eventos narráveis (apito, gol, cartão, substituição...)
     var passes = [];    // registro de TODOS os passes
@@ -268,8 +283,9 @@
           j.x = x; j.y = y;
         });
       });
-      var ata = emCampo(timeComBola).filter(function (j) { return j.posicao === "ATA"; })[0]
-        || emCampo(timeComBola)[9];
+      var emCampoSaida = emCampo(timeComBola);
+      var ata = emCampoSaida.filter(function (j) { return j.posicao === "ATA"; })[0]
+        || emCampoSaida[emCampoSaida.length - 1];
       ata.x = 50; ata.y = 32;
       estado.bola.x = 50; estado.bola.y = 32;
       estado.portador = ata; estado.posse = timeComBola;
@@ -298,12 +314,12 @@
         j.expulso = true; j.emCampo = false; j.saiu = estado.relogio;
         stats[ti].vermelhos++;
         registrar("vermelho", "Cartão vermelho para " + j.nome + " (" + times[ti].nome + ") — " + motivo + ".",
-          { jogador: j.nome, time: ti });
+          { jogador: j.nome, jogadorId: j.idExterno, time: ti });
         bolaParada(14, true);
       } else {
         j.amarelos++; stats[ti].amarelos++;
         registrar("amarelo", "Cartão amarelo para " + j.nome + " (" + times[ti].nome + ") — " + motivo + ".",
-          { jogador: j.nome, time: ti });
+          { jogador: j.nome, jogadorId: j.idExterno, time: ti });
         bolaParada(8, false);
       }
     }
@@ -314,10 +330,20 @@
       var progVitima = progresso(vitima);
       var naArea = progVitima > 84 && vitima.y > 14 && vitima.y < 50;
       registrar("falta", "Falta de " + defensor.nome + " em " + vitima.nome + ".",
-        { jogador: defensor.nome, time: ti });
+        { jogador: defensor.nome, jogadorId: defensor.idExterno,
+          vitima: vitima.nome, vitimaId: vitima.idExterno, time: ti });
+      // Lesão rara na entrada: a vítima sai e o time precisa substituir
+      // (manual no time do técnico; automática no time da IA).
+      if (vitima.posicao !== "GOL" && rng() < 0.012) {
+        vitima.emCampo = false; vitima.saiu = estado.relogio; vitima.lesionado = true;
+        registrar("lesao", vitima.nome + " fica no chão após a entrada e não tem condições de continuar.",
+          { jogador: vitima.nome, jogadorId: vitima.idExterno, time: vitima.time });
+        bolaParada(20, false);
+      }
       if (rng() < 0.16) darCartao(defensor, "falta " + (naArea ? "dentro da área" : "para parar o ataque"));
       if (naArea) {
-        registrar("penalti", "Pênalti para " + times[vitima.time].nome + "!", { time: vitima.time });
+        registrar("penalti", "Pênalti para " + times[vitima.time].nome + "!",
+          { time: vitima.time, vitima: vitima.nome, vitimaId: vitima.idExterno });
         cobrarPenalti(vitima.time);
       } else {
         bolaParada(10, false);
@@ -372,7 +398,8 @@
         registrar(resultado === "trave" ? "trave" : "chute_fora",
           (resultado === "trave" ? "Na trave! " : "Para fora. ") + j.nome + " finaliza" +
           (opcoes.penalti ? " o pênalti" : "") + " e a bola não entra.",
-          { jogador: j.nome, time: ti, xg: +xg.toFixed(3) });
+          { jogador: j.nome, jogadorId: j.idExterno, time: ti, xg: +xg.toFixed(3),
+            penalti: !!opcoes.penalti, longe: d > 24 });
       } else {
         stats[ti].chutesNoGol++; j.stats.chutesNoGol++;
         // Gol? qualidade do chute contra reflexos + posicionamento do goleiro.
@@ -386,11 +413,14 @@
           resultado = "defesa";
           stats[1 - ti].defesas++; gk.stats.defesas++;
           registrar("defesa", "Defesa de " + gk.nome + "! " + j.nome + " finaliza e o goleiro salva.",
-            { jogador: gk.nome, time: 1 - ti, xg: +xg.toFixed(3) });
+            { jogador: gk.nome, jogadorId: gk.idExterno, chutador: j.nome,
+              chutadorId: j.idExterno, time: 1 - ti, xg: +xg.toFixed(3),
+              penalti: !!opcoes.penalti, longe: d > 24 });
         } else {
           resultado = "bloqueio";
           registrar("bloqueio", "Bloqueado! O chute de " + j.nome + " explode na defesa.",
-            { jogador: j.nome, time: ti, xg: +xg.toFixed(3) });
+            { jogador: j.nome, jogadorId: j.idExterno, time: ti, xg: +xg.toFixed(3),
+              penalti: !!opcoes.penalti, longe: d > 24 });
         }
       }
 
@@ -415,7 +445,7 @@
         bolaParada(22, true);
         if (rng() < 0.18) {
           registrar("gol_anulado", "Gol anulado! O VAR marca impedimento na origem da jogada de " +
-            times[ti].nome + ".", { jogador: j.nome, time: ti });
+            times[ti].nome + ".", { jogador: j.nome, jogadorId: j.idExterno, time: ti });
           tiroDeMeta(1 - ti);
           return;
         }
@@ -423,13 +453,19 @@
       }
       times[ti].gols++; stats[ti].gols++; j.stats.gols++;
       var golContra = goleiro(1 - ti); golContra.stats.golsSofridos++;
-      var textoAssistencia = "";
+      var textoAssistencia = "", assistenteObj = null;
       if (assistente) {
         var a = times[ti].jogadores.filter(function (p) { return p.id === assistente; })[0];
-        if (a && a !== j) { a.stats.assistencias++; textoAssistencia = " Assistência de " + a.nome + "."; }
+        if (a && a !== j) {
+          a.stats.assistencias++; assistenteObj = a;
+          textoAssistencia = " Assistência de " + a.nome + ".";
+        }
       }
       registrar("gol", "GOL de " + times[ti].nome + "! " + j.nome + " balança a rede." + textoAssistencia,
-        { jogador: j.nome, time: ti, xg: +xg.toFixed(3), validado: true });
+        { jogador: j.nome, jogadorId: j.idExterno, time: ti, xg: +xg.toFixed(3),
+          validado: true, penalti: !!opcoes.penalti,
+          assistente: assistenteObj ? assistenteObj.nome : null,
+          assistenteId: assistenteObj ? assistenteObj.idExterno : null });
       bolaParada(24, true);
       posicionarParaSaida(1 - ti);
       estado.decisaoEm = 3;
@@ -440,7 +476,7 @@
       var j = candidatos.length ? candidatos[Math.floor(rng() * candidatos.length)] : emCampo(ti)[9];
       estado.posse = ti; estado.portador = j;
       estado.bola.x = j.x; estado.bola.y = j.y; estado.decisaoEm = 1.2;
-      registrar("rebote", "A bola sobra para " + j.nome + " na área!", { jogador: j.nome, time: ti });
+      registrar("rebote", "A bola sobra para " + j.nome + " na área!", { jogador: j.nome, jogadorId: j.idExterno, time: ti });
     }
 
     function escanteio(ti) {
@@ -506,7 +542,8 @@
       if (progresso(alvo) > 62 && progresso(alvo) - progresso(j) > 12 && rng() < 0.02
           * (1.25 - ef(alvo, "decisao") / 100)) {
         stats[ti].impedimentos++;
-        registrar("impedimento", alvo.nome + " é flagrado em impedimento.", { jogador: alvo.nome, time: ti });
+        registrar("impedimento", alvo.nome + " é flagrado em impedimento.",
+          { jogador: alvo.nome, jogadorId: alvo.idExterno, time: ti });
         bolaParada(8, false);
         tiroDeMeta(1 - ti);
         return;
@@ -584,7 +621,7 @@
         estado.decisaoEm = 2.0 + rng() * 1.8;
         if (progresso(j) > 66) {
           registrar("drible", j.nome + " passa por " + defensor.nome + " e ganha o fundo!",
-            { jogador: j.nome, time: ti });
+            { jogador: j.nome, jogadorId: j.idExterno, time: ti });
         }
       } else if (rng() < 0.3 && !(progresso(j) > 84 && rng() < 0.65)) {
         faltaDe(defensor, j);
@@ -604,7 +641,8 @@
 
       if (estado.cobrancaEscanteio) {
         estado.cobrancaEscanteio = false;
-        registrar("cruzamento", j.nome + " cobra o escanteio na área.", { jogador: j.nome, time: ti });
+        registrar("cruzamento", j.nome + " cobra o escanteio na área.",
+          { jogador: j.nome, jogadorId: j.idExterno, time: ti });
         tentarPasse(j, { cruzamento: true });
         return;
       }
@@ -628,6 +666,13 @@
       var pesoEnfiada = prog > 42 ? 0.8 + tat.jogoDireto / 55 + ef(j, "passe") / 60 : 0.12;
       var pesoCruzamento = (prog > 68 && (j.y < 16 || j.y > 48)) ? 1.1 : 0;
       var pesoPasse = 5.2 * (1.18 - tat.jogoDireto / 260) * (0.8 + ef(j, "decisao") / 130);
+      // Instrução individual do técnico.
+      var ins = j.instrucao || {};
+      if (ins.chuta === "sempre") pesoChute = Math.max(pesoChute, 0.22) * 1.8;
+      else if (ins.chuta === "longe") pesoChute = Math.max(pesoChute, prog > 45 ? 0.16 : 0) * 1.5;
+      else if (ins.chuta === "toca") { pesoChute *= 0.35; pesoPasse *= 1.25; }
+      if (ins.ponta === "dentro") { pesoDrible *= 1.35; pesoCruzamento *= 0.45; }
+      else if (ins.ponta === "linha") { pesoCruzamento *= 1.7; pesoDrible *= 0.8; }
 
       var total = pesoChute + pesoDrible + pesoEnfiada + pesoCruzamento + pesoPasse;
       var sorteio = rng() * total;
@@ -654,6 +699,12 @@
           if (j === estado.portador) return;
           var a = ANCORA[j.posicao];
           var alvoX = (dir > 0 ? a[0] + j.deslocX : 100 - a[0] - j.deslocX) + deslocBloco;
+          var insJ = j.instrucao || {};
+          if (insJ.apoio === "apoia") alvoX += dir * 7;
+          else if (insJ.apoio === "fica") alvoX -= dir * 6;
+          if (insJ.area === "area") alvoX += dir * 6;
+          else if (insJ.area === "sai") alvoX -= dir * 7;
+          if (insJ.recompor === "sim" && !comBola) alvoX -= dir * 8;
           var larguraFator = 0.72 + tat.largura / 130;
           var alvoY = 32 + (a[1] + j.deslocY - 32) * larguraFator;
           // Pressão: os dois mais próximos da bola adversária caçam o portador.
@@ -709,11 +760,43 @@
 
     /* ---------- substituições e lesões ---------- */
 
+    function fazerSubstituicao(time, ti, sai, entra, manual) {
+      sai.emCampo = false; if (sai.saiu === null) sai.saiu = estado.relogio;
+      entra.emCampo = true; entra.entrou = estado.relogio;
+      entra.x = sai.x; entra.y = sai.y;
+      entra.deslocY = sai.deslocY; entra.deslocX = sai.deslocX;
+      entra.posicao = sai.posicao; // entra na vaga de quem saiu
+      if (estado.portador === sai) estado.portador = entra;
+      time.substituicoes++;
+      registrar("substituicao", "Substituição no " + time.nome + ": sai " + sai.nome +
+        ", entra " + entra.nome + ".",
+        { jogador: entra.nome, jogadorId: entra.idExterno, entraId: entra.idExterno,
+          sai: sai.nome, saiId: sai.idExterno, time: ti, manual: !!manual });
+      bolaParada(14, false);
+    }
+
     function talvezSubstituir() {
       var minuto = (estado.tempo === 1 ? 0 : 45) + estado.relogio / 60;
-      if (minuto < 52) return;
       times.forEach(function (time, ti) {
         if (time.substituicoes >= 5) return;
+        var bancoLivre = time.jogadores.filter(function (j) {
+          return !j.emCampo && !j.expulso && !j.lesionado && j.entrou === null;
+        });
+        // Lesionado em time da IA: reposição imediata, em qualquer minuto.
+        var lesionado = time.jogadores.filter(function (j) {
+          return j.lesionado && j.entrou !== null && !j.substituido;
+        })[0];
+        if (lesionado && time.subAutomatica && bancoLivre.length) {
+          var reposicao = bancoLivre.filter(function (j) { return j.posicao === lesionado.posicao; })[0]
+            || bancoLivre.filter(function (j) { return j.posicao !== "GOL"; })[0];
+          if (reposicao) {
+            lesionado.substituido = true;
+            fazerSubstituicao(time, ti, lesionado, reposicao, false);
+            return;
+          }
+        }
+        if (!time.subAutomatica) return; // técnico humano decide as trocas
+        if (minuto < 52) return;
         var banco = time.jogadores.filter(function (j) { return !j.emCampo && !j.expulso && j.entrou === null; });
         if (!banco.length) return;
         var cansados = emCampo(ti).filter(function (j) {
@@ -726,16 +809,73 @@
         var entra = banco.filter(function (j) { return j.posicao === sai.posicao; })[0]
           || banco.filter(function (j) { return j.posicao !== "GOL"; })[0];
         if (!entra) return;
-        sai.emCampo = false; sai.saiu = estado.relogio;
-        entra.emCampo = true; entra.entrou = estado.relogio;
-        entra.x = sai.x; entra.y = sai.y;
-        entra.deslocY = sai.deslocY; entra.deslocX = sai.deslocX;
-        if (estado.portador === sai) estado.portador = entra;
-        time.substituicoes++;
-        registrar("substituicao", "Substituição no " + time.nome + ": sai " + sai.nome +
-          ", entra " + entra.nome + ".", { jogador: entra.nome, time: ti });
-        bolaParada(14, false);
+        fazerSubstituicao(time, ti, sai, entra, false);
       });
+    }
+
+    /* ---------- comandos do técnico ---------- */
+
+    function jogadorPorIdExterno(ti, idExterno) {
+      return times[ti].jogadores.filter(function (j) {
+        return String(j.idExterno) === String(idExterno);
+      })[0] || null;
+    }
+
+    function aplicarComando(cmd) {
+      var ti = cmd.time === 1 ? 1 : 0, time = times[ti];
+      try {
+        if (cmd.tipo === "substituicao") {
+          var sai = jogadorPorIdExterno(ti, cmd.saiId);
+          var entra = jogadorPorIdExterno(ti, cmd.entraId);
+          if (!sai || !entra || time.substituicoes >= 5) throw new Error("troca inválida");
+          if (!sai.emCampo && !sai.lesionado) throw new Error("quem sai não está em campo");
+          if (entra.emCampo || entra.expulso || entra.lesionado || entra.entrou !== null) {
+            throw new Error("quem entra não está disponível");
+          }
+          sai.substituido = true;
+          fazerSubstituicao(time, ti, sai, entra, true);
+        } else if (cmd.tipo === "tatica") {
+          var nova = normalizarTatica(Object.assign({}, time.tatica, cmd.tatica || {}),
+            time.nome, []);
+          time.tatica = nova;
+          registrar("tatica", "O técnico do " + time.nome + " muda a postura do time" +
+            (cmd.rotulo ? ": " + cmd.rotulo : "") + ".", { time: ti, manual: true });
+        } else if (cmd.tipo === "formacao") {
+          if (cmd.formacao) time.tatica.formacao = cmd.formacao;
+          var posicoes = cmd.posicoes || {};
+          Object.keys(posicoes).forEach(function (idExt) {
+            var j = jogadorPorIdExterno(ti, idExt);
+            if (j && ANCORA[posicoes[idExt]]) j.posicao = posicoes[idExt];
+          });
+          registrar("tatica", "O técnico do " + time.nome + " muda o desenho" +
+            (cmd.formacao ? " para " + cmd.formacao : "") + ".", { time: ti, manual: true });
+        } else if (cmd.tipo === "instrucao") {
+          var alvo = jogadorPorIdExterno(ti, cmd.jogadorId);
+          if (!alvo) throw new Error("jogador da instrução não encontrado");
+          alvo.instrucao = Object.assign({}, alvo.instrucao || {}, cmd.instrucao || {});
+          registrar("tatica", "O técnico do " + time.nome + " chama " + alvo.nome +
+            " na beira do campo" + (cmd.rotulo ? ": " + cmd.rotulo : "") + ".",
+            { time: ti, jogador: alvo.nome, jogadorId: alvo.idExterno, manual: true });
+        } else {
+          throw new Error("comando desconhecido: " + cmd.tipo);
+        }
+        comandosAplicados.push(cmd);
+      } catch (e) {
+        comandosRejeitados.push({ comando: cmd, motivo: String(e && e.message || e) });
+      }
+    }
+
+    function aplicarComandosDoMinuto() {
+      var minutoAtual = (estado.tempo === 1 ? 0 : 45) + Math.floor(estado.relogio / 60) + 1;
+      while (comandosPendentes.length) {
+        var cmd = comandosPendentes[0];
+        var cmdMinuto = cmd.minuto != null ? cmd.minuto : 1;
+        if (cmd.tempo < estado.tempo ||
+            (cmd.tempo === estado.tempo && cmdMinuto <= minutoAtual)) {
+          comandosPendentes.shift();
+          aplicarComando(cmd);
+        } else break;
+      }
     }
 
     /* ---------- relógio e acréscimos ---------- */
@@ -764,6 +904,7 @@
         jogadores: [0, 1].map(function (ti) {
           return emCampo(ti).map(function (j) {
             return { nome: j.nome, numero: j.numero, posicao: j.posicao,
+              idExterno: j.idExterno,
               x: +j.x.toFixed(1), y: +j.y.toFixed(1),
               comBola: estado.portador === j };
           });
@@ -791,6 +932,7 @@
         if (estado.relogio >= limite + acrescimo * 60) break;
 
         estado.relogio += dt;
+        aplicarComandosDoMinuto();
         stats[estado.posse].posseSegundos += dt;
 
         if (estado.bolaParada > 0) {
@@ -898,6 +1040,7 @@
         .filter(function (j) { return j.minutos > 0 || j.entrou !== null; })
         .map(function (j) {
           return { nome: j.nome, numero: j.numero, posicao: j.posicao,
+            idExterno: j.idExterno,
             minutos: Math.round(j.minutos), nota: nota(j),
             gols: j.stats.gols, assistencias: j.stats.assistencias,
             chutes: j.stats.chutes, passes: j.stats.passes,
@@ -926,6 +1069,8 @@
       estatisticas: estatisticas,
       notas: notas,
       padroesAssumidos: padroes,
+      comandosAplicados: comandosAplicados,
+      comandosRejeitados: comandosRejeitados,
       checksum: checksum
     };
   }
