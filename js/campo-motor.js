@@ -159,7 +159,40 @@
     return prog >= 62 && estado.velocidadeBola >= 4 ? "perto" : "ampla";
   }
 
+  /*
+   * FOV base (antes da expansão de retrato do visao3d) de cada
+   * plano, espelhando os valores do visao3d. REGRA DURA (tela
+   * marrom, 21/12): o gancho _olho NUNCA devolve camera.fov —
+   * esse valor já vem expandido do frame anterior e o visao3d
+   * expande de novo (x1,72 no retrato TV), então o FOV disparava
+   * para ~180 graus em menos de 1 s e o céu marrom do estádio
+   * enchia a tela em qualquer câmera. O gancho devolve sempre um
+   * FOV base estável, limitado a 18..55.
+   */
+  function fovBase(plano, aspecto) {
+    var f;
+    switch (plano) {
+      case "tv": {
+        var dist = { perto: 23, media: 27.5, longe: 32 };
+        var chave = "media";
+        try { chave = localStorage.getItem("mb-dist3d2") || "media"; }
+        catch (e) { /* sem storage: média */ }
+        f = (dist[chave] || 27.5) * (aspecto < 1 ? 1.05 : 1.02);
+        break;
+      }
+      case "banco": f = 31; break;    // câmera do técnico
+      case "gol": f = 47; break;
+      case "costas": f = 36; break;
+      case "festa": f = 35; break;
+      case "torcida": f = 30; break;
+      case "replay": f = 40; break;
+      default: f = 34; break;         // dentro do campo e demais
+    }
+    return clamp(f, 18, 55);
+  }
+
   MB.campoMotor = {
+    fovBase: fovBase,
     minutoAbsoluto: minutoAbsoluto,
     indiceFrame: indiceFrame,
     estadoNoMinuto: estadoNoMinuto,
@@ -382,10 +415,11 @@
     if (MB.visao3d) {
       MB.visao3d._olho = function (camera, bola) {
         if (olhoAnterior) return olhoAnterior(camera, bola);
-        var fov = camera.fov;
+        var plano = MB.visao3d._estado && MB.visao3d._estado().plano;
+        // Nunca camera.fov (já expandido): ver fovBase acima.
+        var fov = fovBase(plano, camera.aspect);
         try {
           var a = estadoPartida();
-          var plano = MB.visao3d._estado && MB.visao3d._estado().plano;
           var agora = performance.now();
           var dt = ultimoOlho ? Math.min(0.05, (agora - ultimoOlho) / 1000) : 0.016;
           ultimoOlho = agora;

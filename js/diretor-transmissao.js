@@ -438,7 +438,17 @@
     var olhoAnterior = MB.visao3d && MB.visao3d._olho;
     if (MB.visao3d) {
       MB.visao3d._olho = function (camera, bola) {
-        var fov = olhoAnterior ? olhoAnterior(camera, bola) : camera.fov;
+        var planoBase = MB.visao3d._estado &&
+          MB.visao3d._estado().plano;
+        var base = MB.campoMotor && MB.campoMotor.fovBase
+          ? MB.campoMotor.fovBase(planoBase, camera.aspect) : 30;
+        var fov = olhoAnterior ? olhoAnterior(camera, bola) : base;
+        // Trava dura anti-tela-marrom (21/12): o retorno do gancho
+        // é o FOV base, que o visao3d ainda expande no retrato.
+        // Devolver camera.fov (já expandido) realimentava a
+        // expansão a cada frame até ~180 graus de céu marrom.
+        // Qualquer valor fora de 18..55 é descartado pelo base.
+        if (!isFinite(fov) || fov < 18 || fov > 55) fov = base;
         try {
           var a = estadoPartida();
           var plano3d = MB.visao3d._estado && MB.visao3d._estado().plano;
