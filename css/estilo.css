@@ -12,3 +12,11 @@ body.tv-cheia #vp-arena{position:fixed;inset:0;z-index:49;border-radius:0}
 .vp-fechar:hover{background:rgba(8,12,19,.92)}
 .vp-faixa{height:clamp(220px,42vh,420px)}
 @media (max-width:760px){#vp-arena .vp-tarja b{font-size:22px}#vp-arena .vp-tarja small{font-size:13px}#vp-arena .vp-placar{left:10px;top:10px;font-size:13px}.vp-fechar{top:48px;width:34px;height:34px}}
+
+/* transmissao ao vivo: selo, placar e tarja estilo TV */
+.vp-vivo{background:#c8102e;color:#fff;font:800 10px var(--num);letter-spacing:1.2px;padding:3px 7px;border-radius:4px;white-space:nowrap}
+.vp-vivo:before{content:"\25CF ";font-size:8px;vertical-align:1px}
+#vp-arena .vp-placar{background:linear-gradient(90deg,rgba(5,9,15,.92),rgba(5,9,15,.78));border-left:4px solid #c8102e;border-radius:4px;box-shadow:0 4px 18px rgba(0,0,0,.45);padding:6px 12px 6px 8px}
+#vp-arena .vp-placar .vp-gols{background:#fff;color:#0b1018;font-weight:800;border-radius:3px}
+#vp-arena .vp-tarja span{border-left-color:#c8102e}
+#vp-arena .vp-cena{box-shadow:inset 0 0 120px rgba(0,0,0,.35)}
