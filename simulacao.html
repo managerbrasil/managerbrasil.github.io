@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mb-web" content="68ba678624" data-dia="21/12, 17:12">
 <title>Manager Brasil — Motor de Simulação (teste)</title>
 <style>
   body { margin:0; font-family: system-ui, sans-serif; background:#0b3d1e; color:#fff; }
@@ -75,6 +76,7 @@
   <div id="legenda">Aperte “Simular e assistir”.</div>
 </div>
 
+<div id="erro" role="alert" style="display:none;max-width:520px;margin:10px auto 0;padding:10px 12px;background:#c8102e;color:#fff;font-weight:700;border-radius:6px;"></div>
 <div class="controles">
   <div class="linha">
     <button id="btnSimular">▶ Simular e assistir</button>
@@ -113,7 +115,7 @@
   <ul id="padroes"></ul>
 </details>
 
-<script src="js/motor-simulacao.js"></script>
+<script src="js/motor-simulacao.js?v=68ba678624"></script>
 <script>
 (function () {
   "use strict";
@@ -160,6 +162,31 @@
   var resultado = null, quadro = 0, tocando = false, ultimoTs = null, eventoMostrado = 0;
   var canvas = document.getElementById("campo"), ctx = canvas.getContext("2d");
   var $ = function (id) { return document.getElementById(id); };
+  var VERSAO = (document.querySelector('meta[name="mb-web"]') || {}).content || "";
+  function mostrarErro(msg) {
+    var caixa = $("erro");
+    caixa.textContent = "⚠ " + msg;
+    caixa.style.display = "block";
+    $("legenda").textContent = msg;
+    $("resumo").textContent = msg;
+  }
+  function limparErro() { $("erro").style.display = "none"; }
+  // Nunca ficar mudo: qualquer erro de JS aparece na tela.
+  window.addEventListener("error", function (e) {
+    mostrarErro("Erro na página: " + (e.message || "desconhecido") +
+      ". Feche e abra de novo; se repetir, mande um print desta mensagem.");
+  });
+  // Responde ao service worker como a página principal: sem isto, ao ativar
+  // uma versão nova ele recarregava esta página sozinho (clique "sumia").
+  if (navigator.serviceWorker) {
+    navigator.serviceWorker.addEventListener("message", function (e) {
+      if (e.data === "mb-versao" && e.ports && e.ports[0])
+        e.ports[0].postMessage({ v: VERSAO });
+      else if (e.data === "mb-nova")
+        $("resumo").textContent = "Versão nova do jogo disponível: feche e abra a página para atualizar.";
+    });
+    if (navigator.serviceWorker.startMessages) navigator.serviceWorker.startMessages();
+  }
 
   /* ===== Apresentação estilo transmissão (referências: vídeo São Paulo
      Futebol Clube + Score! Match) =====
@@ -420,6 +447,15 @@
 
   function passo(ts) {
     if (!tocando) return;
+    try { passoInterno(ts); }
+    catch (erro) {
+      tocando = false;
+      mostrarErro("Erro ao mostrar a partida: " +
+        (erro && erro.message ? erro.message : erro) +
+        ". Aperte \u201cSimular e assistir\u201d de novo; se repetir, mande um print.");
+    }
+  }
+  function passoInterno(ts) {
     if (ultimoTs == null) ultimoTs = ts;
     var dtReal = (ts - ultimoTs) / 1000;
     ultimoTs = ts;
@@ -449,35 +485,62 @@
   }
 
   function simular() {
-    var semAtributos = $("semAtributos").checked;
-    resultado = MB.Simulacao.simularPartida({
-      semente: $("semente").value || "classico-1",
-      mandante: montarTime("São Paulo Futebol Clube", NOMES.mandante,
-        parseInt($("forcaMandante").value, 10), semAtributos),
-      visitante: montarTime("Visitante", NOMES.visitante,
-        parseInt($("forcaVisitante").value, 10), semAtributos)
-    });
-    quadro = 0; eventoMostrado = 0; ultimoTs = null;
-    camera = { centro: 0, lateral: 32, janela: 62, modo: "ampla" };
-    prepararCortes();
-    $("eventos").innerHTML = ""; $("fim").innerHTML = "";
-    $("resumo").textContent = "Partida simulada: " + resultado.frames.length +
-      " segundos de registro, " + resultado.passes.length + " passes, acréscimos +" +
-      resultado.acrescimos[0] + " e +" + resultado.acrescimos[1] +
-      " (semente “" + resultado.semente + "”, código " + resultado.checksum + ").";
-    if (resultado.padroesAssumidos.length) {
-      $("padroesBox").style.display = "block";
-      $("padroes").innerHTML = resultado.padroesAssumidos.slice(0, 40)
-        .map(function (p) { return "<li>" + p + "</li>"; }).join("") +
-        (resultado.padroesAssumidos.length > 40
-          ? "<li>… e mais " + (resultado.padroesAssumidos.length - 40) + " padrões.</li>" : "");
-    } else {
-      $("padroesBox").style.display = "none";
+    limparErro();
+    if (!window.MB || !MB.Simulacao || !MB.Simulacao.simularPartida) {
+      mostrarErro("O motor de simulação não carregou (cache antigo?). " +
+        "Feche a página, abra de novo e aperte o botão outra vez.");
+      return;
     }
-    tocando = true;
-    $("btnPausa").disabled = false;
-    $("btnPausa").textContent = "Pausar";
-    requestAnimationFrame(passo);
+    var btn = $("btnSimular");
+    btn.disabled = true;
+    btn.textContent = "⏳ Simulando a partida…";
+    $("legenda").textContent = "Simulando a partida inteira…";
+    $("resumo").textContent = "Simulando…";
+    // Deixa a tela mostrar o feedback antes do cálculo (que trava ~1s no celular).
+    setTimeout(function () {
+      try {
+        var semAtributos = $("semAtributos").checked;
+        resultado = MB.Simulacao.simularPartida({
+          semente: $("semente").value || "classico-1",
+          mandante: montarTime("São Paulo Futebol Clube", NOMES.mandante,
+            parseInt($("forcaMandante").value, 10), semAtributos),
+          visitante: montarTime("Visitante", NOMES.visitante,
+            parseInt($("forcaVisitante").value, 10), semAtributos)
+        });
+        quadro = 0; eventoMostrado = 0; ultimoTs = null;
+        camera = { centro: 0, lateral: 32, janela: 62, modo: "ampla" };
+        prepararCortes();
+        $("eventos").innerHTML = ""; $("fim").innerHTML = "";
+        $("resumo").textContent = "Partida simulada: " + resultado.frames.length +
+          " segundos de registro, " + resultado.passes.length + " passes, acréscimos +" +
+          resultado.acrescimos[0] + " e +" + resultado.acrescimos[1] +
+          " (semente \u201c" + resultado.semente + "\u201d, código " + resultado.checksum + ").";
+        if (resultado.padroesAssumidos.length) {
+          $("padroesBox").style.display = "block";
+          $("padroes").innerHTML = resultado.padroesAssumidos.slice(0, 40)
+            .map(function (p) { return "<li>" + p + "</li>"; }).join("") +
+            (resultado.padroesAssumidos.length > 40
+              ? "<li>… e mais " + (resultado.padroesAssumidos.length - 40) + " padrões.</li>" : "");
+        } else {
+          $("padroesBox").style.display = "none";
+        }
+        tocando = true;
+        $("btnPausa").disabled = false;
+        $("btnPausa").textContent = "Pausar";
+        $("legenda").textContent = "▶ Partida rolando — apito inicial!";
+        // O botão fica abaixo do campo no celular: traz o jogo para a tela.
+        var palco = $("palco");
+        if (palco.scrollIntoView) palco.scrollIntoView({ behavior: "smooth", block: "start" });
+        requestAnimationFrame(passo);
+      } catch (erro) {
+        tocando = false;
+        mostrarErro("Não consegui simular: " + (erro && erro.message ? erro.message : erro) +
+          ". Tente outra semente; se repetir, mande um print desta mensagem.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "▶ Simular e assistir";
+      }
+    }, 30);
   }
 
   $("btnSimular").addEventListener("click", simular);
@@ -497,7 +560,11 @@
     });
 
   // Campo inicial parado, para a página não abrir vazia.
-  desenhar({ tempo: 1, posse: 0, bolaRolando: false, replay: false, bola: { x: 50, y: 32 }, jogadores: [[], []] }, 0);
+  try {
+    desenhar({ tempo: 1, posse: 0, bolaRolando: false, replay: false, bola: { x: 50, y: 32 }, jogadores: [[], []] }, 0);
+  } catch (erro) {
+    mostrarErro("Erro ao desenhar o campo: " + (erro && erro.message ? erro.message : erro));
+  }
 })();
 </script>
 </body>
