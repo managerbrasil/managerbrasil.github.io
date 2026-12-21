@@ -46,14 +46,41 @@ rolando/parada, marca de replay), `estatisticas`, `notas` por jogador,
   sincronizado, replay nas interrupções, estatísticas e notas ao final).
 - Testes automatizados: `node --test testes/motor-simulacao.test.js`.
 
+## Partida ao vivo (ligado em 21/12, 17:19)
+
+`js/motor-ao-vivo.js` liga o motor na partida ao vivo do jogo:
+
+- Carrega logo depois de `js/motor.js` e envolve
+  `MB.novaPartida`/`MB.simularMinuto` antes dos outros wrappers
+  (gestão, obediência, preparo, sala), que continuam pós-processando
+  cada minuto normalmente.
+- Escalação, banco, atributos (1–20 do save convertidos para 0–100,
+  com condição/moral pesando), tática/postura e ordens individuais
+  reais do save entram no motor. Semente registrada em
+  `jogo.motorSemente`: abandonar e voltar reproduz a mesma partida.
+- Campo 3D, vídeos de técnico/reação, narração e placar consomem os
+  eventos traduzidos do registro, no formato de sempre; estatísticas
+  e notas finais vêm do motor (`P.motor.estatisticas/notas/frames`).
+- Comandos do técnico (substituição, postura, formação, instrução)
+  viram `config.comandos` com minuto marcado. Aplicar comando não
+  consome RNG, então re-simular com a mesma semente mantém idêntico
+  tudo o que já foi mostrado e só muda o futuro; se o prefixo
+  divergir, a re-simulação é descartada.
+- Time do técnico humano usa `subAutomatica: false` (ele substitui);
+  IA substitui sozinha, inclusive reposição imediata de lesionado.
+- Fallback para o fluxo antigo: sala online, simulação de fundo
+  (`texto: false`), motor ausente, escalação incompleta, qualquer
+  erro na montagem, ou `localStorage "mb-motor-ao-vivo" = "nao"`.
+
 ## Limitações honestas
 
-- A página de teste usa elencos de demonstração; ligar nas escalações e
-  atributos reais do save é o próximo passo.
-- O motor ainda não substitui o motor da partida ao vivo atual — ele carrega
-  junto (`MB.Simulacao`) sem alterar o fluxo, até aprovação para trocar.
-- Renderização é 2D em canvas; os frames são o registro para o campo
-  3D/vídeos consumirem depois.
+- A página de teste (`simulacao.html`) usa elencos de demonstração;
+  a partida ao vivo usa os elencos reais do save.
+- Lance decisivo interativo não dispara no motor novo (nascia dentro
+  do motor antigo); comandos de técnico continuam valendo.
+- O campo 3D anima cada evento como hoje; os frames segundo a segundo
+  ficam em `P.motor.frames` para a próxima etapa consumir.
+- Renderização da página de teste é 2D em canvas.
 
 ## Apresentação estilo transmissão (referência: vídeo São Paulo Futebol Clube)
 
@@ -74,11 +101,11 @@ copiar lance do vídeo de referência e sem predeterminar placar:
 
 ## Caminho das pedras (roadmap honesto)
 
-1. **Já dá no navegador (feito):** motor determinístico completo +
-   apresentação 2D em perspectiva guiada pelo registro. Próximo passo
-   barato: ligar escalações/atributos reais do save e trocar o motor da
-   partida ao vivo por este, com os comandos do técnico entrando como
-   tática (mentalidade/pressão/substituições) entre os tempos.
+1. **Já dá no navegador (feito):** motor determinístico completo,
+   apresentação 2D em perspectiva guiada pelo registro e motor ligado
+   na partida ao vivo com escalações/atributos reais e comandos do
+   técnico re-simulando só o futuro. Próximo passo barato: campo 3D
+   consumindo `P.motor.frames` para posição contínua dos 22 + bola.
 2. **Vídeos por clube (a partir de 27/12, quando o limite renovar):**
    biblioteca de clipes por clube/categoria já desenhada no prompt de
    vídeos. O diretor de câmera passa a disparar o clipe certo do evento
