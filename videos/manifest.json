@@ -1,6 +1,79 @@
 {
  "versao": 2,
- "clubes": {},
+ "clubes": {
+  "gremio": {
+   "id": 4586,
+   "clipes": {
+    "tecnico_rival": {
+     "video": "gremio/tecnico_rival.mp4",
+     "poster": "gremio/tecnico_rival.jpg",
+     "duracao": 10.0
+    }
+   },
+   "contra": {},
+   "momentos": {}
+  },
+  "corinthians": {
+   "id": 2727,
+   "clipes": {
+    "tecnico_rival": {
+     "video": "corinthians/tecnico_rival.mp4",
+     "poster": "corinthians/tecnico_rival.jpg",
+     "duracao": 10.0
+    }
+   },
+   "contra": {},
+   "momentos": {}
+  },
+  "atletico-mineiro": {
+   "id": 1016,
+   "clipes": {
+    "tecnico_rival": {
+     "video": "atletico-mineiro/tecnico_rival.mp4",
+     "poster": "atletico-mineiro/tecnico_rival.jpg",
+     "duracao": 10.0
+    }
+   },
+   "contra": {},
+   "momentos": {}
+  },
+  "palmeiras": {
+   "id": 8542,
+   "clipes": {
+    "tecnico_rival": {
+     "video": "palmeiras/tecnico_rival.mp4",
+     "poster": "palmeiras/tecnico_rival.jpg",
+     "duracao": 10.0
+    }
+   },
+   "contra": {},
+   "momentos": {}
+  },
+  "flamengo": {
+   "id": 4058,
+   "clipes": {
+    "tecnico_rival": {
+     "video": "flamengo/tecnico_rival.mp4",
+     "poster": "flamengo/tecnico_rival.jpg",
+     "duracao": 10.0
+    }
+   },
+   "contra": {},
+   "momentos": {}
+  },
+  "vasco": {
+   "id": 1663,
+   "clipes": {
+    "tecnico_rival": {
+     "video": "vasco/tecnico_rival.mp4",
+     "poster": "vasco/tecnico_rival.jpg",
+     "duracao": 10.0
+    }
+   },
+   "contra": {},
+   "momentos": {}
+  }
+ },
  "perfis": {
   "tecnico-2": {
    "nome": "Técnico 2",
