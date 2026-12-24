@@ -1,33 +1,54 @@
 {
  "versao": 2,
  "clubes": {
-  "gremio": {
-   "id": 4586,
+  "athletico-paranaense": {
+   "id": 1021,
    "clipes": {
-    "tecnico_rival": {
-     "video": "gremio/tecnico_rival.mp4",
-     "poster": "gremio/tecnico_rival.jpg",
+    "tecnico": {
+     "video": "athletico-paranaense/tecnico.mp4",
+     "poster": "athletico-paranaense/tecnico.jpg",
      "duracao": 10.0
     }
    },
    "contra": {},
-   "momentos": {}
-  },
-  "corinthians": {
-   "id": 2727,
-   "clipes": {
-    "tecnico_rival": {
-     "video": "corinthians/tecnico_rival.mp4",
-     "poster": "corinthians/tecnico_rival.jpg",
-     "duracao": 10.0
+   "momentos": {
+    "bronca": {
+     "video": "athletico-paranaense/tecnico.mp4",
+     "poster": "athletico-paranaense/tecnico_bronca.jpg",
+     "duracao": 10.0,
+     "t": [
+      0.5,
+      2.5
+     ]
+    },
+    "ordem": {
+     "video": "athletico-paranaense/tecnico.mp4",
+     "poster": "athletico-paranaense/tecnico_ordem.jpg",
+     "duracao": 10.0,
+     "t": [
+      4.8,
+      6.9
+     ]
+    },
+    "tenso": {
+     "video": "athletico-paranaense/tecnico.mp4",
+     "poster": "athletico-paranaense/tecnico_tenso.jpg",
+     "duracao": 10.0,
+     "t": [
+      7.0,
+      9.8
+     ]
     }
-   },
-   "contra": {},
-   "momentos": {}
+   }
   },
   "atletico-mineiro": {
    "id": 1016,
    "clipes": {
+    "tecnico": {
+     "video": "atletico-mineiro/tecnico.mp4",
+     "poster": "atletico-mineiro/tecnico.jpg",
+     "duracao": 10.0
+    },
     "tecnico_rival": {
      "video": "atletico-mineiro/tecnico_rival.mp4",
      "poster": "atletico-mineiro/tecnico_rival.jpg",
@@ -35,23 +56,316 @@
     }
    },
    "contra": {},
-   "momentos": {}
+   "momentos": {
+    "bronca": {
+     "video": "atletico-mineiro/tecnico.mp4",
+     "poster": "atletico-mineiro/tecnico_bronca.jpg",
+     "duracao": 10.0,
+     "t": [
+      0.7,
+      3.2
+     ]
+    },
+    "ordem": {
+     "video": "atletico-mineiro/tecnico.mp4",
+     "poster": "atletico-mineiro/tecnico_ordem.jpg",
+     "duracao": 10.0,
+     "t": [
+      7.5,
+      9.8
+     ]
+    },
+    "tenso": {
+     "video": "atletico-mineiro/tecnico.mp4",
+     "poster": "atletico-mineiro/tecnico_tenso.jpg",
+     "duracao": 10.0,
+     "t": [
+      3.7,
+      4.6
+     ]
+    }
+   }
   },
-  "palmeiras": {
-   "id": 8542,
+  "bahia": {
+   "id": 1227,
    "clipes": {
-    "tecnico_rival": {
-     "video": "palmeiras/tecnico_rival.mp4",
-     "poster": "palmeiras/tecnico_rival.jpg",
+    "tecnico": {
+     "video": "bahia/tecnico.mp4",
+     "poster": "bahia/tecnico.jpg",
      "duracao": 10.0
     }
    },
    "contra": {},
-   "momentos": {}
+   "momentos": {
+    "bronca": {
+     "video": "bahia/tecnico.mp4",
+     "poster": "bahia/tecnico_bronca.jpg",
+     "duracao": 10.0,
+     "t": [
+      0,
+      1.6
+     ]
+    },
+    "ordem": {
+     "video": "bahia/tecnico.mp4",
+     "poster": "bahia/tecnico_ordem.jpg",
+     "duracao": 10.0,
+     "t": [
+      1.7,
+      5.0
+     ]
+    },
+    "tenso": {
+     "video": "bahia/tecnico.mp4",
+     "poster": "bahia/tecnico_tenso.jpg",
+     "duracao": 10.0,
+     "t": [
+      7.3,
+      8.2
+     ]
+    },
+    "feliz": {
+     "video": "bahia/tecnico.mp4",
+     "poster": "bahia/tecnico_feliz.jpg",
+     "duracao": 10.0,
+     "t": [
+      8.2,
+      9.8
+     ]
+    }
+   }
+  },
+  "botafogo": {
+   "id": 1783,
+   "clipes": {
+    "tecnico": {
+     "video": "botafogo/tecnico.mp4",
+     "poster": "botafogo/tecnico.jpg",
+     "duracao": 10.0
+    }
+   },
+   "contra": {},
+   "momentos": {
+    "bronca": {
+     "video": "botafogo/tecnico.mp4",
+     "poster": "botafogo/tecnico_bronca.jpg",
+     "duracao": 10.0,
+     "t": [
+      0,
+      1.5
+     ]
+    },
+    "ordem": {
+     "video": "botafogo/tecnico.mp4",
+     "poster": "botafogo/tecnico_ordem.jpg",
+     "duracao": 10.0,
+     "t": [
+      2.5,
+      6.5
+     ]
+    },
+    "tenso": {
+     "video": "botafogo/tecnico.mp4",
+     "poster": "botafogo/tecnico_tenso.jpg",
+     "duracao": 10.0,
+     "t": [
+      8.8,
+      9.8
+     ]
+    }
+   }
+  },
+  "ceara": {
+   "id": 2318,
+   "clipes": {
+    "tecnico": {
+     "video": "ceara/tecnico.mp4",
+     "poster": "ceara/tecnico.jpg",
+     "duracao": 10.0
+    }
+   },
+   "contra": {},
+   "momentos": {
+    "bronca": {
+     "video": "ceara/tecnico.mp4",
+     "poster": "ceara/tecnico_bronca.jpg",
+     "duracao": 10.0,
+     "t": [
+      0.7,
+      3.0
+     ]
+    },
+    "ordem": {
+     "video": "ceara/tecnico.mp4",
+     "poster": "ceara/tecnico_ordem.jpg",
+     "duracao": 10.0,
+     "t": [
+      6.6,
+      9.8
+     ]
+    },
+    "tenso": {
+     "video": "ceara/tecnico.mp4",
+     "poster": "ceara/tecnico_tenso.jpg",
+     "duracao": 10.0,
+     "t": [
+      3.0,
+      4.0
+     ]
+    }
+   }
+  },
+  "corinthians": {
+   "id": 2727,
+   "clipes": {
+    "tecnico": {
+     "video": "corinthians/tecnico.mp4",
+     "poster": "corinthians/tecnico.jpg",
+     "duracao": 10.0
+    },
+    "tecnico_rival": {
+     "video": "corinthians/tecnico_rival.mp4",
+     "poster": "corinthians/tecnico_rival.jpg",
+     "duracao": 10.0
+    }
+   },
+   "contra": {},
+   "momentos": {
+    "bronca": {
+     "video": "corinthians/tecnico.mp4",
+     "poster": "corinthians/tecnico_bronca.jpg",
+     "duracao": 10.0,
+     "t": [
+      0,
+      1.5
+     ]
+    },
+    "ordem": {
+     "video": "corinthians/tecnico.mp4",
+     "poster": "corinthians/tecnico_ordem.jpg",
+     "duracao": 10.0,
+     "t": [
+      1.8,
+      4.0
+     ]
+    },
+    "tenso": {
+     "video": "corinthians/tecnico.mp4",
+     "poster": "corinthians/tecnico_tenso.jpg",
+     "duracao": 10.0,
+     "t": [
+      7.5,
+      8.2
+     ]
+    },
+    "feliz": {
+     "video": "corinthians/tecnico.mp4",
+     "poster": "corinthians/tecnico_feliz.jpg",
+     "duracao": 10.0,
+     "t": [
+      8.3,
+      9.8
+     ]
+    }
+   }
+  },
+  "coritiba": {
+   "id": 2733,
+   "clipes": {
+    "tecnico": {
+     "video": "coritiba/tecnico.mp4",
+     "poster": "coritiba/tecnico.jpg",
+     "duracao": 10.0
+    }
+   },
+   "contra": {},
+   "momentos": {
+    "bronca": {
+     "video": "coritiba/tecnico.mp4",
+     "poster": "coritiba/tecnico_bronca.jpg",
+     "duracao": 10.0,
+     "t": [
+      0,
+      1.5
+     ]
+    },
+    "ordem": {
+     "video": "coritiba/tecnico.mp4",
+     "poster": "coritiba/tecnico_ordem.jpg",
+     "duracao": 10.0,
+     "t": [
+      1.7,
+      4.1
+     ]
+    },
+    "tenso": {
+     "video": "coritiba/tecnico.mp4",
+     "poster": "coritiba/tecnico_tenso.jpg",
+     "duracao": 10.0,
+     "t": [
+      8.9,
+      9.8
+     ]
+    },
+    "feliz": {
+     "video": "coritiba/tecnico.mp4",
+     "poster": "coritiba/tecnico_feliz.jpg",
+     "duracao": 10.0,
+     "t": [
+      4.8,
+      5.8
+     ]
+    }
+   }
+  },
+  "cruzeiro": {
+   "id": 2833,
+   "clipes": {
+    "tecnico": {
+     "video": "cruzeiro/tecnico.mp4",
+     "poster": "cruzeiro/tecnico.jpg",
+     "duracao": 10.0
+    }
+   },
+   "contra": {},
+   "momentos": {
+    "bronca": {
+     "video": "cruzeiro/tecnico.mp4",
+     "poster": "cruzeiro/tecnico_bronca.jpg",
+     "duracao": 10.0,
+     "t": [
+      0,
+      2.3
+     ]
+    },
+    "ordem": {
+     "video": "cruzeiro/tecnico.mp4",
+     "poster": "cruzeiro/tecnico_ordem.jpg",
+     "duracao": 10.0,
+     "t": [
+      5.6,
+      6.9
+     ]
+    },
+    "tenso": {
+     "video": "cruzeiro/tecnico.mp4",
+     "poster": "cruzeiro/tecnico_tenso.jpg",
+     "duracao": 10.0,
+     "t": [
+      3.4,
+      5.4
+     ]
+    }
+   }
   },
   "flamengo": {
    "id": 4058,
    "clipes": {
+    "tecnico": {
+     "video": "flamengo/tecnico.mp4",
+     "poster": "flamengo/tecnico.jpg",
+     "duracao": 10.0
+    },
     "tecnico_rival": {
      "video": "flamengo/tecnico_rival.mp4",
      "poster": "flamengo/tecnico_rival.jpg",
@@ -59,11 +373,522 @@
     }
    },
    "contra": {},
-   "momentos": {}
+   "momentos": {
+    "bronca": {
+     "video": "flamengo/tecnico.mp4",
+     "poster": "flamengo/tecnico_bronca.jpg",
+     "duracao": 10.0,
+     "t": [
+      1.6,
+      3.2
+     ]
+    },
+    "ordem": {
+     "video": "flamengo/tecnico.mp4",
+     "poster": "flamengo/tecnico_ordem.jpg",
+     "duracao": 10.0,
+     "t": [
+      3.3,
+      5.6
+     ]
+    },
+    "tenso": {
+     "video": "flamengo/tecnico.mp4",
+     "poster": "flamengo/tecnico_tenso.jpg",
+     "duracao": 10.0,
+     "t": [
+      8.8,
+      9.8
+     ]
+    }
+   }
+  },
+  "fluminense": {
+   "id": 4092,
+   "clipes": {
+    "tecnico": {
+     "video": "fluminense/tecnico.mp4",
+     "poster": "fluminense/tecnico.jpg",
+     "duracao": 10.0
+    }
+   },
+   "contra": {},
+   "momentos": {
+    "bronca": {
+     "video": "fluminense/tecnico.mp4",
+     "poster": "fluminense/tecnico_bronca.jpg",
+     "duracao": 10.0,
+     "t": [
+      0.7,
+      1.7
+     ]
+    },
+    "ordem": {
+     "video": "fluminense/tecnico.mp4",
+     "poster": "fluminense/tecnico_ordem.jpg",
+     "duracao": 10.0,
+     "t": [
+      2.6,
+      4.9
+     ]
+    },
+    "tenso": {
+     "video": "fluminense/tecnico.mp4",
+     "poster": "fluminense/tecnico_tenso.jpg",
+     "duracao": 10.0,
+     "t": [
+      7.5,
+      8.2
+     ]
+    }
+   }
+  },
+  "fortaleza": {
+   "id": 4132,
+   "clipes": {
+    "tecnico": {
+     "video": "fortaleza/tecnico.mp4",
+     "poster": "fortaleza/tecnico.jpg",
+     "duracao": 10.0
+    }
+   },
+   "contra": {},
+   "momentos": {
+    "bronca": {
+     "video": "fortaleza/tecnico.mp4",
+     "poster": "fortaleza/tecnico_bronca.jpg",
+     "duracao": 10.0,
+     "t": [
+      0,
+      2.2
+     ]
+    },
+    "ordem": {
+     "video": "fortaleza/tecnico.mp4",
+     "poster": "fortaleza/tecnico_ordem.jpg",
+     "duracao": 10.0,
+     "t": [
+      2.8,
+      5.8
+     ]
+    },
+    "tenso": {
+     "video": "fortaleza/tecnico.mp4",
+     "poster": "fortaleza/tecnico_tenso.jpg",
+     "duracao": 10.0,
+     "t": [
+      8.4,
+      9.8
+     ]
+    }
+   }
+  },
+  "gremio": {
+   "id": 4586,
+   "clipes": {
+    "tecnico": {
+     "video": "gremio/tecnico.mp4",
+     "poster": "gremio/tecnico.jpg",
+     "duracao": 10.0
+    },
+    "tecnico_rival": {
+     "video": "gremio/tecnico_rival.mp4",
+     "poster": "gremio/tecnico_rival.jpg",
+     "duracao": 10.0
+    }
+   },
+   "contra": {},
+   "momentos": {
+    "bronca": {
+     "video": "gremio/tecnico.mp4",
+     "poster": "gremio/tecnico_bronca.jpg",
+     "duracao": 10.0,
+     "t": [
+      0,
+      1.6
+     ]
+    },
+    "ordem": {
+     "video": "gremio/tecnico.mp4",
+     "poster": "gremio/tecnico_ordem.jpg",
+     "duracao": 10.0,
+     "t": [
+      6.6,
+      8.2
+     ]
+    },
+    "tenso": {
+     "video": "gremio/tecnico.mp4",
+     "poster": "gremio/tecnico_tenso.jpg",
+     "duracao": 10.0,
+     "t": [
+      3.3,
+      4.3
+     ]
+    }
+   }
+  },
+  "internacional": {
+   "id": 5396,
+   "clipes": {
+    "tecnico": {
+     "video": "internacional/tecnico.mp4",
+     "poster": "internacional/tecnico.jpg",
+     "duracao": 10.0
+    }
+   },
+   "contra": {},
+   "momentos": {
+    "bronca": {
+     "video": "internacional/tecnico.mp4",
+     "poster": "internacional/tecnico_bronca.jpg",
+     "duracao": 10.0,
+     "t": [
+      0.7,
+      2.0
+     ]
+    },
+    "ordem": {
+     "video": "internacional/tecnico.mp4",
+     "poster": "internacional/tecnico_ordem.jpg",
+     "duracao": 10.0,
+     "t": [
+      3.9,
+      6.6
+     ]
+    },
+    "tenso": {
+     "video": "internacional/tecnico.mp4",
+     "poster": "internacional/tecnico_tenso.jpg",
+     "duracao": 10.0,
+     "t": [
+      0,
+      0.75
+     ]
+    }
+   }
+  },
+  "mirassol": {
+   "id": 7408,
+   "clipes": {
+    "tecnico": {
+     "video": "mirassol/tecnico.mp4",
+     "poster": "mirassol/tecnico.jpg",
+     "duracao": 10.0
+    }
+   },
+   "contra": {},
+   "momentos": {
+    "bronca": {
+     "video": "mirassol/tecnico.mp4",
+     "poster": "mirassol/tecnico_bronca.jpg",
+     "duracao": 10.0,
+     "t": [
+      0,
+      1.5
+     ]
+    },
+    "ordem": {
+     "video": "mirassol/tecnico.mp4",
+     "poster": "mirassol/tecnico_ordem.jpg",
+     "duracao": 10.0,
+     "t": [
+      2.6,
+      6.2
+     ]
+    },
+    "tenso": {
+     "video": "mirassol/tecnico.mp4",
+     "poster": "mirassol/tecnico_tenso.jpg",
+     "duracao": 10.0,
+     "t": [
+      6.9,
+      9.8
+     ]
+    }
+   }
+  },
+  "palmeiras": {
+   "id": 8542,
+   "clipes": {
+    "tecnico": {
+     "video": "palmeiras/tecnico.mp4",
+     "poster": "palmeiras/tecnico.jpg",
+     "duracao": 10.0
+    },
+    "tecnico_rival": {
+     "video": "palmeiras/tecnico_rival.mp4",
+     "poster": "palmeiras/tecnico_rival.jpg",
+     "duracao": 10.0
+    }
+   },
+   "contra": {},
+   "momentos": {
+    "bronca": {
+     "video": "palmeiras/tecnico.mp4",
+     "poster": "palmeiras/tecnico_bronca.jpg",
+     "duracao": 10.0,
+     "t": [
+      0.5,
+      1.6
+     ]
+    },
+    "ordem": {
+     "video": "palmeiras/tecnico.mp4",
+     "poster": "palmeiras/tecnico_ordem.jpg",
+     "duracao": 10.0,
+     "t": [
+      3.2,
+      7.3
+     ]
+    },
+    "tenso": {
+     "video": "palmeiras/tecnico.mp4",
+     "poster": "palmeiras/tecnico_tenso.jpg",
+     "duracao": 10.0,
+     "t": [
+      7.9,
+      9.8
+     ]
+    }
+   }
+  },
+  "santos": {
+   "id": 5473,
+   "clipes": {
+    "tecnico": {
+     "video": "santos/tecnico.mp4",
+     "poster": "santos/tecnico.jpg",
+     "duracao": 10.0
+    }
+   },
+   "contra": {},
+   "momentos": {
+    "bronca": {
+     "video": "santos/tecnico.mp4",
+     "poster": "santos/tecnico_bronca.jpg",
+     "duracao": 10.0,
+     "t": [
+      0,
+      1.5
+     ]
+    },
+    "ordem": {
+     "video": "santos/tecnico.mp4",
+     "poster": "santos/tecnico_ordem.jpg",
+     "duracao": 10.0,
+     "t": [
+      1.7,
+      3.3
+     ]
+    },
+    "tenso": {
+     "video": "santos/tecnico.mp4",
+     "poster": "santos/tecnico_tenso.jpg",
+     "duracao": 10.0,
+     "t": [
+      6.6,
+      9.8
+     ]
+    }
+   }
+  },
+  "sao-paulo": {
+   "id": 9442,
+   "clipes": {
+    "entrada": {
+     "video": "sao-paulo/entrada.mp4",
+     "poster": "sao-paulo/entrada.jpg",
+     "duracao": 4.42
+    },
+    "fim_derrota": {
+     "video": "sao-paulo/fim_derrota.mp4",
+     "poster": "sao-paulo/fim_derrota.jpg",
+     "duracao": 10.0
+    },
+    "fim_empate": {
+     "video": "sao-paulo/fim_empate.mp4",
+     "poster": "sao-paulo/fim_empate.jpg",
+     "duracao": 10.0
+    },
+    "gol_favor": {
+     "video": "sao-paulo/gol_favor.mp4",
+     "poster": "sao-paulo/gol_favor.jpg",
+     "duracao": 4.21
+    },
+    "quase": {
+     "video": "sao-paulo/quase.mp4",
+     "poster": "sao-paulo/quase.jpg",
+     "duracao": 10.0
+    },
+    "reclamacao": {
+     "video": "sao-paulo/reclamacao.mp4",
+     "poster": "sao-paulo/reclamacao.jpg",
+     "duracao": 10.0
+    },
+    "substituicao": {
+     "video": "sao-paulo/substituicao.mp4",
+     "poster": "sao-paulo/substituicao.jpg",
+     "duracao": 10.0
+    },
+    "tecnico": {
+     "video": "sao-paulo/tecnico.mp4",
+     "poster": "sao-paulo/tecnico.jpg",
+     "duracao": 3.0
+    },
+    "var": {
+     "video": "sao-paulo/var.mp4",
+     "poster": "sao-paulo/var.jpg",
+     "duracao": 10.0
+    }
+   },
+   "contra": {
+    "2727": {
+     "confronto": {
+      "video": "sao-paulo/confronto_classico.mp4",
+      "poster": "sao-paulo/confronto_classico.jpg",
+      "duracao": 10.0
+     },
+     "entrada": {
+      "video": "sao-paulo/entrada_classico.mp4",
+      "poster": "sao-paulo/entrada_classico.jpg",
+      "duracao": 10.0
+     },
+     "tecnico": {
+      "video": "sao-paulo/tecnico_classico.mp4",
+      "poster": "sao-paulo/tecnico_classico.jpg",
+      "duracao": 10.0
+     },
+     "reclamacao": {
+      "video": "sao-paulo/reclamacao_x_corinthians.mp4",
+      "poster": "sao-paulo/reclamacao_x_corinthians.jpg",
+      "duracao": 2.0,
+      "t": [
+       0,
+       2.0
+      ],
+      "casa": 1,
+      "humor": "bronca"
+     },
+     "grito": {
+      "video": "sao-paulo/grito_x_corinthians.mp4",
+      "poster": "sao-paulo/grito_x_corinthians.jpg",
+      "duracao": 2.96,
+      "t": [
+       0,
+       2.96
+      ],
+      "casa": 1
+     },
+     "encarada": {
+      "video": "sao-paulo/encarada_x_corinthians.mp4",
+      "poster": "sao-paulo/encarada_x_corinthians.jpg",
+      "duracao": 3.29,
+      "t": [
+       0,
+       3.29
+      ],
+      "casa": 1
+     },
+     "substituicao": {
+      "video": "sao-paulo/grito_x_corinthians.mp4",
+      "poster": "sao-paulo/grito_x_corinthians.jpg",
+      "duracao": 2.96,
+      "t": [
+       0,
+       2.96
+      ],
+      "casa": 1
+     }
+    }
+   },
+   "momentos": {
+    "bronca": {
+     "video": "sao-paulo/tecnico.mp4",
+     "poster": "sao-paulo/tecnico_bronca.jpg",
+     "duracao": 3.0,
+     "t": [
+      0,
+      1.6
+     ]
+    },
+    "ordem": {
+     "video": "sao-paulo/tecnico.mp4",
+     "poster": "sao-paulo/tecnico_ordem.jpg",
+     "duracao": 3.0,
+     "t": [
+      1.75,
+      2.95
+     ]
+    },
+    "tenso": {
+     "video": "sao-paulo/gol_favor.mp4",
+     "poster": "sao-paulo/gol_favor_tenso.jpg",
+     "duracao": 4.21,
+     "t": [
+      0,
+      0.42
+     ]
+    },
+    "quase": {
+     "video": "sao-paulo/gol_favor.mp4",
+     "poster": "sao-paulo/gol_favor_quase.jpg",
+     "duracao": 4.21,
+     "t": [
+      0.2,
+      1.0
+     ]
+    }
+   }
+  },
+  "sport-recife": {
+   "id": 8505,
+   "clipes": {
+    "tecnico": {
+     "video": "sport-recife/tecnico.mp4",
+     "poster": "sport-recife/tecnico.jpg",
+     "duracao": 10.0
+    }
+   },
+   "contra": {},
+   "momentos": {
+    "bronca": {
+     "video": "sport-recife/tecnico.mp4",
+     "poster": "sport-recife/tecnico_bronca.jpg",
+     "duracao": 10.0,
+     "t": [
+      0.7,
+      2.2
+     ]
+    },
+    "ordem": {
+     "video": "sport-recife/tecnico.mp4",
+     "poster": "sport-recife/tecnico_ordem.jpg",
+     "duracao": 10.0,
+     "t": [
+      3.3,
+      6.5
+     ]
+    },
+    "tenso": {
+     "video": "sport-recife/tecnico.mp4",
+     "poster": "sport-recife/tecnico_tenso.jpg",
+     "duracao": 10.0,
+     "t": [
+      8.3,
+      9.8
+     ]
+    }
+   }
   },
   "vasco": {
    "id": 1663,
    "clipes": {
+    "tecnico": {
+     "video": "vasco/tecnico.mp4",
+     "poster": "vasco/tecnico.jpg",
+     "duracao": 10.0
+    },
     "tecnico_rival": {
      "video": "vasco/tecnico_rival.mp4",
      "poster": "vasco/tecnico_rival.jpg",
@@ -71,7 +896,75 @@
     }
    },
    "contra": {},
-   "momentos": {}
+   "momentos": {
+    "bronca": {
+     "video": "vasco/tecnico.mp4",
+     "poster": "vasco/tecnico_bronca.jpg",
+     "duracao": 10.0,
+     "t": [
+      0,
+      1.6
+     ]
+    },
+    "ordem": {
+     "video": "vasco/tecnico.mp4",
+     "poster": "vasco/tecnico_ordem.jpg",
+     "duracao": 10.0,
+     "t": [
+      2.5,
+      5.2
+     ]
+    },
+    "tenso": {
+     "video": "vasco/tecnico.mp4",
+     "poster": "vasco/tecnico_tenso.jpg",
+     "duracao": 10.0,
+     "t": [
+      6.2,
+      7.6
+     ]
+    }
+   }
+  },
+  "vitoria": {
+   "id": 2552,
+   "clipes": {
+    "tecnico": {
+     "video": "vitoria/tecnico.mp4",
+     "poster": "vitoria/tecnico.jpg",
+     "duracao": 10.0
+    }
+   },
+   "contra": {},
+   "momentos": {
+    "bronca": {
+     "video": "vitoria/tecnico.mp4",
+     "poster": "vitoria/tecnico_bronca.jpg",
+     "duracao": 10.0,
+     "t": [
+      0,
+      2.3
+     ]
+    },
+    "ordem": {
+     "video": "vitoria/tecnico.mp4",
+     "poster": "vitoria/tecnico_ordem.jpg",
+     "duracao": 10.0,
+     "t": [
+      5.8,
+      7.4
+     ]
+    },
+    "tenso": {
+     "video": "vitoria/tecnico.mp4",
+     "poster": "vitoria/tecnico_tenso.jpg",
+     "duracao": 10.0,
+     "t": [
+      8.3,
+      9.8
+     ]
+    }
+   }
   }
  },
  "perfis": {
@@ -103,7 +996,30 @@
      "recorte": 1
     }
    },
-   "clubes": {},
+   "clubes": {
+    "9442": {
+     "confronto": {
+      "video": "sao-paulo/tecnico-2/confronto.mp4",
+      "poster": "sao-paulo/tecnico-2/confronto.jpg",
+      "duracao": 10.0
+     },
+     "entrada": {
+      "video": "sao-paulo/tecnico-2/entrada.mp4",
+      "poster": "sao-paulo/tecnico-2/entrada.jpg",
+      "duracao": 10.0
+     },
+     "gol_favor": {
+      "video": "sao-paulo/tecnico-2/gol_favor.mp4",
+      "poster": "sao-paulo/tecnico-2/gol_favor.jpg",
+      "duracao": 10.0
+     },
+     "tecnico": {
+      "video": "sao-paulo/tecnico-2/tecnico.mp4",
+      "poster": "sao-paulo/tecnico-2/tecnico.jpg",
+      "duracao": 10.0
+     }
+    }
+   },
    "momentos": {
     "bronca": {
      "video": "_tecnicos/tecnico-2/tecnico.mp4",
@@ -146,7 +1062,100 @@
      ]
     }
    },
-   "momentosClube": {}
+   "momentosClube": {
+    "9442": {
+     "bronca": {
+      "video": "sao-paulo/tecnico-2/tecnico.mp4",
+      "poster": "sao-paulo/tecnico-2/tecnico_bronca.jpg",
+      "duracao": 10.0,
+      "t": [
+       0.5,
+       2.0
+      ]
+     },
+     "ordem": {
+      "video": "sao-paulo/tecnico-2/tecnico.mp4",
+      "poster": "sao-paulo/tecnico-2/tecnico_ordem.jpg",
+      "duracao": 10.0,
+      "t": [
+       5.2,
+       7.4
+      ]
+     },
+     "tenso": {
+      "video": "sao-paulo/tecnico-2/tecnico.mp4",
+      "poster": "sao-paulo/tecnico-2/tecnico_tenso.jpg",
+      "duracao": 10.0,
+      "t": [
+       2.0,
+       4.0
+      ]
+     },
+     "feliz": {
+      "video": "sao-paulo/tecnico-2/gol_favor.mp4",
+      "poster": "sao-paulo/tecnico-2/gol_favor_feliz.jpg",
+      "duracao": 10.0,
+      "t": [
+       0,
+       1.8
+      ]
+     }
+    }
+   }
+  }
+ },
+ "padrao": {
+  "geral": {
+   "gol_contra": {
+    "video": "_tecnicos/padrao/gol_contra.mp4",
+    "poster": "_tecnicos/padrao/gol_contra.webp",
+    "duracao": 10.0,
+    "recorte": 1
+   },
+   "quase": {
+    "video": "_tecnicos/padrao/quase.mp4",
+    "poster": "_tecnicos/padrao/quase.webp",
+    "duracao": 10.0,
+    "recorte": 1
+   },
+   "tecnico": {
+    "video": "_tecnicos/padrao/tecnico.mp4",
+    "poster": "_tecnicos/padrao/tecnico.webp",
+    "duracao": 9.92,
+    "recorte": 1
+   }
+  },
+  "momentos": {
+   "bronca": {
+    "video": "_tecnicos/padrao/tecnico.mp4",
+    "poster": "_tecnicos/padrao/tecnico_bronca.webp",
+    "duracao": 9.92,
+    "recorte": 1,
+    "t": [
+     0,
+     1.6
+    ]
+   },
+   "ordem": {
+    "video": "_tecnicos/padrao/tecnico.mp4",
+    "poster": "_tecnicos/padrao/tecnico_ordem.webp",
+    "duracao": 9.92,
+    "recorte": 1,
+    "t": [
+     2.5,
+     5.2
+    ]
+   },
+   "tenso": {
+    "video": "_tecnicos/padrao/tecnico.mp4",
+    "poster": "_tecnicos/padrao/tecnico_tenso.webp",
+    "duracao": 9.92,
+    "recorte": 1,
+    "t": [
+     6.2,
+     7.6
+    ]
+   }
   }
  }
 }
