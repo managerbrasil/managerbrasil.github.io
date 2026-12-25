@@ -1,0 +1,88 @@
+{
+ "versao": 1,
+ "clipes": [
+  {
+   "video": "_lances/lance_contra_ataque.mp4",
+   "poster": "_lances/lance_contra_ataque.jpg",
+   "duracao": 8.0,
+   "tags": [
+    "contra",
+    "gol"
+   ]
+  },
+  {
+   "video": "_lances/lance_chute_longe2.mp4",
+   "poster": "_lances/lance_chute_longe2.jpg",
+   "duracao": 7.0,
+   "tags": [
+    "gol_longe",
+    "gol"
+   ]
+  },
+  {
+   "video": "_lances/lance_cruzamento_gol.mp4",
+   "poster": "_lances/lance_cruzamento_gol.jpg",
+   "duracao": 8.0,
+   "tags": [
+    "gol_cabeca",
+    "gol"
+   ]
+  },
+  {
+   "video": "_lances/lance_falta_gol.mp4",
+   "poster": "_lances/lance_falta_gol.jpg",
+   "duracao": 8.0,
+   "tags": [
+    "gol_falta"
+   ]
+  },
+  {
+   "video": "_lances/lance_penalti_gol.mp4",
+   "poster": "_lances/lance_penalti_gol.jpg",
+   "duracao": 8.0,
+   "tags": [
+    "gol_penalti"
+   ]
+  },
+  {
+   "video": "_lances/lance_defesa_goleiro2.mp4",
+   "poster": "_lances/lance_defesa_goleiro2.jpg",
+   "duracao": 6.0,
+   "tags": [
+    "defesa"
+   ]
+  },
+  {
+   "video": "_lances/lance_desarme.mp4",
+   "poster": "_lances/lance_desarme.jpg",
+   "duracao": 5.0,
+   "tags": [
+    "desarme"
+   ]
+  },
+  {
+   "video": "_lances/lance_escanteio.mp4",
+   "poster": "_lances/lance_escanteio.jpg",
+   "duracao": 6.5,
+   "tags": [
+    "escanteio"
+   ]
+  },
+  {
+   "video": "_lances/torcida_gol_teste.mp4",
+   "poster": "_lances/torcida_gol_teste.jpg",
+   "duracao": 6.5,
+   "tags": [
+    "torcida_pb"
+   ]
+  },
+  {
+   "video": "_lances/torcida_gol_vermelho_preto.mp4",
+   "poster": "_lances/torcida_gol_vermelho_preto.jpg",
+   "duracao": 4.0,
+   "tags": [
+    "torcida_vp"
+   ]
+  }
+ ]
+}
