@@ -696,11 +696,6 @@
   "sao-paulo": {
    "id": 9442,
    "clipes": {
-    "entrada": {
-     "video": "sao-paulo/entrada.mp4",
-     "poster": "sao-paulo/entrada.jpg",
-     "duracao": 4.42
-    },
     "fim_derrota": {
      "video": "sao-paulo/fim_derrota.mp4",
      "poster": "sao-paulo/fim_derrota.jpg",
@@ -710,11 +705,6 @@
      "video": "sao-paulo/fim_empate.mp4",
      "poster": "sao-paulo/fim_empate.jpg",
      "duracao": 10.0
-    },
-    "gol_favor": {
-     "video": "sao-paulo/gol_favor.mp4",
-     "poster": "sao-paulo/gol_favor.jpg",
-     "duracao": 4.21
     },
     "quase": {
      "video": "sao-paulo/quase.mp4",
@@ -731,115 +721,61 @@
      "poster": "sao-paulo/substituicao.jpg",
      "duracao": 10.0
     },
-    "tecnico": {
-     "video": "sao-paulo/tecnico.mp4",
-     "poster": "sao-paulo/tecnico.jpg",
-     "duracao": 3.0
-    },
     "var": {
      "video": "sao-paulo/var.mp4",
      "poster": "sao-paulo/var.jpg",
      "duracao": 10.0
     }
    },
-   "contra": {
-    "2727": {
-     "confronto": {
-      "video": "sao-paulo/confronto_classico.mp4",
-      "poster": "sao-paulo/confronto_classico.jpg",
-      "duracao": 10.0
-     },
-     "entrada": {
-      "video": "sao-paulo/entrada_classico.mp4",
-      "poster": "sao-paulo/entrada_classico.jpg",
-      "duracao": 10.0
-     },
-     "tecnico": {
-      "video": "sao-paulo/tecnico_classico.mp4",
-      "poster": "sao-paulo/tecnico_classico.jpg",
-      "duracao": 10.0
-     },
-     "reclamacao": {
-      "video": "sao-paulo/reclamacao_x_corinthians.mp4",
-      "poster": "sao-paulo/reclamacao_x_corinthians.jpg",
-      "duracao": 2.0,
-      "t": [
-       0,
-       2.0
-      ],
-      "casa": 1,
-      "humor": "bronca"
-     },
-     "grito": {
-      "video": "sao-paulo/grito_x_corinthians.mp4",
-      "poster": "sao-paulo/grito_x_corinthians.jpg",
-      "duracao": 2.96,
-      "t": [
-       0,
-       2.96
-      ],
-      "casa": 1
-     },
-     "encarada": {
-      "video": "sao-paulo/encarada_x_corinthians.mp4",
-      "poster": "sao-paulo/encarada_x_corinthians.jpg",
-      "duracao": 3.29,
-      "t": [
-       0,
-       3.29
-      ],
-      "casa": 1
-     },
-     "substituicao": {
-      "video": "sao-paulo/grito_x_corinthians.mp4",
-      "poster": "sao-paulo/grito_x_corinthians.jpg",
-      "duracao": 2.96,
-      "t": [
-       0,
-       2.96
-      ],
-      "casa": 1
-     }
-    }
-   },
+   "contra": {},
    "momentos": {
     "bronca": {
-     "video": "sao-paulo/tecnico.mp4",
-     "poster": "sao-paulo/tecnico_bronca.jpg",
-     "duracao": 3.0,
+     "video": "sao-paulo/reclamacao.mp4",
+     "poster": "sao-paulo/reclamacao_bronca.jpg",
+     "duracao": 10.0,
      "t": [
-      0,
-      1.6
+      5.0,
+      7.4
      ]
     },
     "ordem": {
-     "video": "sao-paulo/tecnico.mp4",
-     "poster": "sao-paulo/tecnico_ordem.jpg",
-     "duracao": 3.0,
+     "video": "sao-paulo/substituicao.mp4",
+     "poster": "sao-paulo/substituicao_ordem.jpg",
+     "duracao": 10.0,
      "t": [
-      1.75,
-      2.95
+      4.0,
+      6.0
      ]
     },
     "tenso": {
-     "video": "sao-paulo/gol_favor.mp4",
-     "poster": "sao-paulo/gol_favor_tenso.jpg",
-     "duracao": 4.21,
+     "video": "sao-paulo/var.mp4",
+     "poster": "sao-paulo/var_tenso.jpg",
+     "duracao": 10.0,
      "t": [
-      0,
-      0.42
+      5.0,
+      9.8
      ]
     },
     "quase": {
-     "video": "sao-paulo/gol_favor.mp4",
-     "poster": "sao-paulo/gol_favor_quase.jpg",
-     "duracao": 4.21,
+     "video": "sao-paulo/quase.mp4",
+     "poster": "sao-paulo/quase_quase.jpg",
+     "duracao": 10.0,
      "t": [
-      0.2,
-      1.0
+      3.0,
+      4.8
+     ]
+    },
+    "feliz": {
+     "video": "sao-paulo/fim_derrota.mp4",
+     "poster": "sao-paulo/fim_derrota_feliz.jpg",
+     "duracao": 10.0,
+     "t": [
+      6.0,
+      9.8
      ]
     }
-   }
+   },
+   "soProprio": 1
   },
   "sport-recife": {
    "id": 8505,
@@ -1102,6 +1038,133 @@
      }
     }
    }
+  },
+  "tecnico-sp": {
+   "nome": "",
+   "geral": {},
+   "clubes": {
+    "9442": {
+     "entrada": {
+      "video": "sao-paulo/entrada.mp4",
+      "poster": "sao-paulo/entrada.jpg",
+      "duracao": 4.42
+     },
+     "gol_favor": {
+      "video": "sao-paulo/gol_favor.mp4",
+      "poster": "sao-paulo/gol_favor.jpg",
+      "duracao": 4.21
+     },
+     "tecnico": {
+      "video": "sao-paulo/tecnico.mp4",
+      "poster": "sao-paulo/tecnico.jpg",
+      "duracao": 3.0
+     }
+    }
+   },
+   "contraClube": {
+    "9442": {
+     "2727": {
+      "confronto": {
+       "video": "sao-paulo/confronto_classico.mp4",
+       "poster": "sao-paulo/confronto_classico.jpg",
+       "duracao": 10.0
+      },
+      "entrada": {
+       "video": "sao-paulo/entrada_classico.mp4",
+       "poster": "sao-paulo/entrada_classico.jpg",
+       "duracao": 10.0
+      },
+      "tecnico": {
+       "video": "sao-paulo/tecnico_classico.mp4",
+       "poster": "sao-paulo/tecnico_classico.jpg",
+       "duracao": 10.0
+      },
+      "reclamacao": {
+       "video": "sao-paulo/reclamacao_x_corinthians.mp4",
+       "poster": "sao-paulo/reclamacao_x_corinthians.jpg",
+       "duracao": 2.0,
+       "t": [
+        0,
+        2.0
+       ],
+       "casa": 1,
+       "humor": "bronca"
+      },
+      "grito": {
+       "video": "sao-paulo/grito_x_corinthians.mp4",
+       "poster": "sao-paulo/grito_x_corinthians.jpg",
+       "duracao": 2.96,
+       "t": [
+        0,
+        2.96
+       ],
+       "casa": 1
+      },
+      "encarada": {
+       "video": "sao-paulo/encarada_x_corinthians.mp4",
+       "poster": "sao-paulo/encarada_x_corinthians.jpg",
+       "duracao": 3.29,
+       "t": [
+        0,
+        3.29
+       ],
+       "casa": 1
+      },
+      "substituicao": {
+       "video": "sao-paulo/grito_x_corinthians.mp4",
+       "poster": "sao-paulo/grito_x_corinthians.jpg",
+       "duracao": 2.96,
+       "t": [
+        0,
+        2.96
+       ],
+       "casa": 1
+      }
+     }
+    }
+   },
+   "momentos": {},
+   "momentosClube": {
+    "9442": {
+     "bronca": {
+      "video": "sao-paulo/tecnico.mp4",
+      "poster": "sao-paulo/tecnico_bronca.jpg",
+      "duracao": 3.0,
+      "t": [
+       0,
+       1.6
+      ]
+     },
+     "ordem": {
+      "video": "sao-paulo/tecnico.mp4",
+      "poster": "sao-paulo/tecnico_ordem.jpg",
+      "duracao": 3.0,
+      "t": [
+       1.75,
+       2.95
+      ]
+     },
+     "tenso": {
+      "video": "sao-paulo/gol_favor.mp4",
+      "poster": "sao-paulo/gol_favor_tenso.jpg",
+      "duracao": 4.21,
+      "t": [
+       0,
+       0.42
+      ]
+     },
+     "quase": {
+      "video": "sao-paulo/gol_favor.mp4",
+      "poster": "sao-paulo/gol_favor_quase.jpg",
+      "duracao": 4.21,
+      "t": [
+       0.2,
+       1.0
+      ]
+     }
+    }
+   },
+   "foto": "sao-paulo/gol_favor_tenso.jpg"
   }
  },
  "padrao": {
