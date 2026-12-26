@@ -919,26 +919,21 @@
      "duracao": 6.42,
      "recorte": 1
     },
-    "confronto": {
-     "video": "_tecnicos/tecnico-2/orienta.mp4",
-     "poster": "_tecnicos/tecnico-2/orienta.webp",
-     "duracao": 2.25,
-     "recorte": 1
-    },
     "gol_favor": {
      "video": "_tecnicos/tecnico-2/gol_favor.mp4",
      "poster": "_tecnicos/tecnico-2/gol_favor.webp",
      "duracao": 4.04,
      "recorte": 1
+    },
+    "substituicao": {
+     "video": "_tecnicos/tecnico-2/orienta.mp4",
+     "poster": "_tecnicos/tecnico-2/orienta.webp",
+     "duracao": 2.25,
+     "recorte": 1
     }
    },
    "clubes": {
     "9442": {
-     "confronto": {
-      "video": "sao-paulo/tecnico-2/confronto.mp4",
-      "poster": "sao-paulo/tecnico-2/confronto.jpg",
-      "duracao": 10.0
-     },
      "entrada": {
       "video": "sao-paulo/tecnico-2/entrada.mp4",
       "poster": "sao-paulo/tecnico-2/entrada.jpg",
@@ -952,6 +947,11 @@
      "tecnico": {
       "video": "sao-paulo/tecnico-2/tecnico.mp4",
       "poster": "sao-paulo/tecnico-2/tecnico.jpg",
+      "duracao": 10.0
+     },
+     "substituicao": {
+      "video": "sao-paulo/tecnico-2/confronto.mp4",
+      "poster": "sao-paulo/tecnico-2/confronto.jpg",
       "duracao": 10.0
      }
     }
